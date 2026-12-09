@@ -4,12 +4,6 @@ import connectDB from './db/connect.js'
 import fs from 'fs'
 import crypto from 'crypto'
 
-import Tab2 from './models/Tab2.js'
-
-// AVANT DE PARTIR
-//import Tab1Model from './models/avantDePartir.js'
-//import jsonAvtDePartir from './json_data/avant_de_partir.json' assert { type: 'json' }
-
 import Tab2Model from './models/Tab2.js'
 import jsonTab2 from './json_data/Tab2.json' assert { type: 'json' }
 
@@ -37,8 +31,8 @@ import Tab3AVDIntroInfo from './json_data/vehicleUserGuide.json' assert { type: 
 import UserGuideAVD from './models/UserGuideAVD.js'
 import UserGuideAVDInfo from './json_data/userGuide.json' assert { type: 'json' }
 
-import CheckList from './models/Checklist.js'
-import CheckListInfo from './json_data/checklist.json' assert { type: 'json' }
+import CheckList from './models/CheckList1-1.js'
+import CheckListInfo from './json_data/checkList1-1.json' assert { type: 'json' }
 
 /**
  * Calcul un hash (empreinte) de chaque fichier JSON

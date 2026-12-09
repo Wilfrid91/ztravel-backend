@@ -1,110 +1,129 @@
 {
-  "chapters": [
+  "image": null,
+  "title": "Simulateur d'achats — Calculez vos frais de douane",
+  "subtitle": "Générez la liste de vos produits et simulez l'AVD à partir des tarifs officiels SH 2022 et du TEC CEDEAO.",
+  "sections": [
     {
-      "title": "Simulateur d’achats : Calculez vos Frais de Douane",
-      "description": "<p>Ce simulateur s’appuie sur les documents <a href=\"/pdf/BJ-Tarif-Douanier-SH2022-a-jour_2.0.pdf\" target=\"_blank\"><strong>BJ-Tarif-Douanier-SH2022-a-jour_2.0</strong></a> publié par la Direction Générale des Douanes du Bénin et <a href=\"/pdf/UEMOA_TEC2022_V4.pdf\" target=\"_blank\"><strong>UEMOA_TEC2022_V4.pdf</strong></a>, téléchargeables depuis notre serveur.</p><p>Il intègre l’ensemble des droits et taxes applicables aux marchandises du Système Harmonisé (SH 2022). Il reprend également les dernières mises à jour du Tarif Extérieur Commun (TEC) de la CEDEAO.</p><p>Le simulateur est donc utilisable par toute personne, entreprise ou transitaire opérant au sein de l’espace CEDEAO et souhaitant réaliser une simulation douanière fiable.</p><p>Le simulateur permet deux actions principales :</p><ol><li>Générer automatiquement la liste de vos produits et véhicules à importer ou exporter.</li><li>Simuler l’Attestation de Vérification Documentaire (AVD).</li></ol></p>",
-      "images": [],
-      "remark": [
+      "id": 1,
+      "title": "Le simulateur en bref",
+      "anchor": "simulateur-en-bref",
+      "icon": "🧮",
+      "subsections": [
         {
-          "type": "info",
-          "text": "Le Système Harmonisé (SH) est une nomenclature internationale utilisée par plus de 98 % des pays pour classifier les produits et faciliter les échanges commerciaux mondiaux."
+          "id": "1.1",
+          "title": "Ce que fait le simulateur",
+          "anchor": "ce-que-fait-le-simulateur",
+          "description": "Ce simulateur s'appuie sur les documents <a href=\"/pdf/BJ-Tarif-Douanier-SH2022-a-jour_2.0.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>BJ-Tarif-Douanier-SH2022-a-jour_2.0</strong></a> publié par la Direction Générale des Douanes du Bénin et <a href=\"/pdf/UEMOA_TEC2022_V4.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>UEMOA_TEC2022_V4.pdf</strong></a>, téléchargeables depuis notre serveur. Il intègre l'ensemble des droits et taxes applicables aux marchandises du Système Harmonisé (SH 2022) et reprend également les dernières mises à jour du Tarif Extérieur Commun (TEC) de la CEDEAO. Il est donc utilisable par toute personne, entreprise ou transitaire opérant au sein de l'espace CEDEAO et souhaitant réaliser une simulation douanière fiable. Le simulateur permet deux actions principales : 1) générer automatiquement la liste de vos produits et véhicules à importer ou exporter ; 2) simuler l'Attestation de Vérification Documentaire (AVD).",
+          "remark": [
+            "ℹ️ Le Système Harmonisé (SH) est une nomenclature internationale utilisée par plus de 98 % des pays pour classifier les produits et faciliter les échanges commerciaux mondiaux."
+          ]
         }
-      ],
-      "quote": "",
-      "table": "",
-      "video": "",
-      "code": ""
+      ]
     },
     {
+      "id": 2,
       "title": "Informations relatives aux produits",
-      "description": "Dans cette section, renseignez toutes les informations relatives à vos produits. Pour garantir la fiabilité de la simulation, le nom et la description du produit doivent comporter la désignation de la marchandise, la branche et le libellé. Sur l'illustration ci-dessous, les icônes 1, 2 et 3 indiquent respectivement la désignation (« Chevaux, ânes, mulets et bardots, vivants »), la branche (« Chevaux ») et le libellé (« Reproducteurs de race pure »)",
-      "images": ["/img/CodeSHExplication.png"],
-      "remark": [],
-      "steps": [
+      "anchor": "informations-produits",
+      "icon": "📦",
+      "subsections": [
         {
-          "number": 1,
-          "title": "Information relative au nom, description, dimension, poids, prix et quantités",
-          "instructions": [
-            "Veuillez saisir les noms, descriptions, dimensions, poids, prix et quantités avec précision. Enfin, Les caractères accentués sont autorisés. Vous pouvez ajouter ou supprimer un produit via les boutons « Ajouter un produit » et « Supprimer un produit ». Tous les champs doivent être complétés avant la soumission."
-          ]
-        },
-        {
-          "number": 2,
-          "title": "Prix total",
-          "instructions": [
-            "Le prix total est calculé automatiquement selon la formule : Quantité × Prix unitaire."
-          ]
-        },
-        {
-          "number": 3,
-          "title": "Devise",
-          "instructions": [
-            "Sélectionnez la devise d’achat de votre produit. Le simulateur prend en charge les devises suivantes : euro (EUR €), dollar américain (USD $), livre sterling (GBP £), franc suisse (CHF Fr) et dollar canadien (CAD $). La devise du produit doit être identique à celle utilisée pour le fret maritime. Ainsi, lorsque vous sélectionnez la devise d’un produit, la devise du fret maritime est automatiquement mise à jour avec la même valeur. En cas de simulation comportant plusieurs produits ou véhicules, la devise choisie pour le premier produit est automatiquement appliquée à l’ensemble des autres produits, véhicules et au fret maritime. Cette synchronisation garantit la cohérence des calculs et la fiabilité de la simulation douanière"
-          ]
-        },
-        {
-          "number": 4,
-          "title": "Photo du produit",
-          "instructions": [
-            "Le simulateur accepte les formats .png et .jpg. La taille maximale autorisée est de 2 mégaoctets (Mo)."
-          ]
-        }
-      ],
-      "quote": "",
-      "table": "",
-      "video": "",
-      "code": ""
-    },
-    {
-      "title": "Coûts d’expédition maritime",
-      "description": "Dans cette section, vous renseignez les informations relatives au fret maritime.",
-      "images": [],
-      "remark": [],
-      "steps": [
-        {
-          "number": 1,
-          "title": "Prix du fret maritime",
-          "instructions": [
-            "Il s’agit du coût du transport par bateau de votre marchandise depuis la Chine jusqu’à votre pays situé dans l’espace CEDEAO. Que vous expédiiez un conteneur complet ou quelques produits, contactez-moi via l’onglet « Me contacter » pour obtenir des conseils personnalisés."
-          ]
-        },
-        {
-          "number": 2,
-          "title": "Assurance",
-          "instructions": [
-            "Ce montant correspond à l’assurance couvrant votre marchandise en cas d’avarie ou de dommages. Si vous ne disposez pas de cette information, contactez-moi via le menu Demander un accompagnement pour vos achats en Chine."
-          ]
-        },
-        {
-          "number": 3,
-          "title": "Total global & Total Cost Insurance & Freight",
-          "instructions": [
-            "Ces totaux sont calculés automatiquement. Ils regroupent le total global de vos produits, le prix du fret maritime et le montant de l’assurance."
-          ]
-        },
-        {
-          "number": 4,
-          "title": "Incoterm",
-          "instructions": [
-            "Veuillez sélectionner l’Incoterm négocié avec votre fournisseur. Si vous avez un doute, contactez-moi via le menu Demander un accompagnement pour vos achats en Chine."
+          "id": "2.1",
+          "title": "Renseigner vos produits",
+          "anchor": "renseigner-vos-produits",
+          "description": "Dans cette section, renseignez toutes les informations relatives à vos produits. Pour garantir la fiabilité de la simulation, le nom et la description du produit doivent comporter la désignation de la marchandise, la branche et le libellé. Sur l'illustration ci-dessous, les icônes 1, 2 et 3 indiquent respectivement la désignation (« Chevaux, ânes, mulets et bardots, vivants »), la branche (« Chevaux ») et le libellé (« Reproducteurs de race pure »).",
+          "images": ["/img/CodeSHExplication.png"],
+          "steps": [
+            {
+              "number": 1,
+              "title": "Information relative au nom, description, dimension, poids, prix et quantités",
+              "instructions": [
+                "Veuillez saisir les noms, descriptions, dimensions, poids, prix et quantités avec précision. Enfin, les caractères accentués sont autorisés. Vous pouvez ajouter ou supprimer un produit via les boutons « Ajouter un produit » et « Supprimer un produit ». Tous les champs doivent être complétés avant la soumission."
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Prix total",
+              "instructions": [
+                "Le prix total est calculé automatiquement selon la formule : Quantité × Prix unitaire."
+              ]
+            },
+            {
+              "number": 3,
+              "title": "Devise",
+              "instructions": [
+                "Sélectionnez la devise d'achat de votre produit. Le simulateur prend en charge les devises suivantes : <strong>euro (EUR €)</strong>, <strong>dollar américain (USD $)</strong>, <strong>livre sterling (GBP £)</strong>, <strong>franc suisse (CHF Fr)</strong> et <strong>dollar canadien (CAD $)</strong>.",
+                "La devise du produit doit être identique à celle utilisée pour le fret maritime. Ainsi, lorsque vous sélectionnez la devise d'un produit, la devise du fret maritime est automatiquement mise à jour avec la même valeur.",
+                "En cas de simulation comportant plusieurs produits ou véhicules, la devise choisie pour le premier produit est automatiquement appliquée à l'ensemble des autres produits, véhicules et au fret maritime. Cette synchronisation garantit la cohérence des calculs et la fiabilité de la simulation douanière."
+              ]
+            },
+            {
+              "number": 4,
+              "title": "Photo du produit",
+              "instructions": [
+                "Le simulateur accepte les formats .png et .jpg. La taille maximale autorisée est de 2 mégaoctets (Mo)."
+              ]
+            }
           ]
         }
-      ],
-      "quote": "",
-      "table": "",
-      "video": "",
-      "code": ""
+      ]
     },
     {
+      "id": 3,
+      "title": "Coûts d'expédition maritime",
+      "anchor": "couts-expedition-maritime",
+      "icon": "🚢",
+      "subsections": [
+        {
+          "id": "3.1",
+          "title": "Renseigner le fret et l'assurance",
+          "anchor": "renseigner-fret-assurance",
+          "description": "Dans cette section, vous renseignez les informations relatives au fret maritime.",
+          "steps": [
+            {
+              "number": 1,
+              "title": "Prix du fret maritime",
+              "instructions": [
+                "Il s'agit du coût du transport par bateau de votre marchandise depuis la Chine jusqu'à votre pays situé dans l'espace CEDEAO. Que vous expédiiez un conteneur complet ou quelques produits, contactez-moi via l'onglet « Me contacter » pour obtenir des conseils personnalisés."
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Assurance",
+              "instructions": [
+                "Ce montant correspond à l'assurance couvrant votre marchandise en cas d'avarie ou de dommages. Si vous ne disposez pas de cette information, contactez-moi via le menu Demander un accompagnement pour vos achats en Chine."
+              ]
+            },
+            {
+              "number": 3,
+              "title": "Total global & Total Cost Insurance & Freight",
+              "instructions": [
+                "Ces totaux sont calculés automatiquement. Ils regroupent le total global de vos produits, le prix du fret maritime et le montant de l'assurance."
+              ]
+            },
+            {
+              "number": 4,
+              "title": "Incoterm",
+              "instructions": [
+                "Veuillez sélectionner l'Incoterm négocié avec votre fournisseur. Si vous avez un doute, contactez-moi via le menu Demander un accompagnement pour vos achats en Chine."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
       "title": "Soumission du formulaire",
-      "description": "Lorsque toutes les informations ont été renseignées, cliquez sur « Générer la liste de produits & Simuler les droits de douane »",
-      "images": [],
-      "remark": [],
-      "steps": [],
-      "quote": "",
-      "table": "",
-      "video": "",
-      "code": ""
+      "anchor": "soumission-formulaire",
+      "icon": "✅",
+      "subsections": [
+        {
+          "id": "4.1",
+          "title": "Générer la liste et simuler",
+          "anchor": "generer-liste-et-simuler",
+          "description": "Lorsque toutes les informations ont été renseignées, cliquez sur « Générer la liste de produits & Simuler les droits de douane »."
+        }
+      ]
     }
   ]
 }

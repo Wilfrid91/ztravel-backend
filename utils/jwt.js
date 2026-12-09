@@ -108,6 +108,10 @@ export const attachCookiesToResponseWithRefreshToken = ({
       expires: new Date(Date.now() + REFRESH_TOKEN_TTL_MS),
     })
 
+    // 🔍 DEBUG ICI
+    console.log('=== Set-Cookie ENVOYÉS ===')
+    console.log(res.getHeader('Set-Cookie'))
+
     return { accessTokenJWT, refreshTokenJWT }
   } catch (error) {
     throw new Error(`Error attaching cookies: ${error.message}`)

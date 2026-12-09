@@ -1,114 +1,130 @@
 {
-  "chapters": [
+  "image": null,
+  "title": "Guide utilisateur — Saisie des informations véhicule",
+  "subtitle": "Chaque règle correspond aux validations appliquées automatiquement lors de l'envoi du formulaire.",
+  "sections": [
     {
-      "title": "Guide utilisateur – Saisie des informations véhicule",
-      "description": "Ce guide vous explique comment remplir correctement chaque champ du formulaire véhicule. Chaque règle correspond aux validations appliquées automatiquement lors de l’envoi du formulaire.",
-      "steps": [
+      "id": 1,
+      "title": "Règles de saisie des champs véhicule",
+      "anchor": "regles-saisie-champs-vehicule",
+      "icon": "🚗",
+      "subsections": [
         {
-          "number": 1,
-          "title": "Type de véhicule",
-          "instructions": [
-            "Valeurs autorisées : Neuf ou Occasion.",
-            "Tout autre type sera refusé."
+          "id": "1.1",
+          "title": "Véhicules : champs, formats et limites",
+          "anchor": "vehicules-champs-formats-limites",
+          "description": "Ce guide vous explique comment remplir correctement chaque champ du formulaire véhicule. Chaque règle correspond aux validations appliquées automatiquement lors de l'envoi du formulaire.",
+          "steps": [
+            {
+              "number": 1,
+              "title": "Type de véhicule",
+              "instructions": [
+                "Valeurs autorisées : Neuf ou Occasion.",
+                "Tout autre type sera refusé."
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Marque",
+              "instructions": [
+                "Champ obligatoire.",
+                "Texte entre 2 et 100 caractères.",
+                "Exemples valides : Toyota, Mercedes-Benz, Peugeot."
+              ]
+            },
+            {
+              "number": 3,
+              "title": "Kilométrage",
+              "instructions": [
+                "Obligatoire pour les véhicules d'occasion.",
+                "Doit être un nombre entier.",
+                "Valeur autorisée : 0 à 1 000 000 km."
+              ]
+            },
+            {
+              "number": 4,
+              "title": "Puissance fiscale",
+              "instructions": [
+                "Nombre entier.",
+                "Valeur autorisée : 1 à 50 CV."
+              ]
+            },
+            {
+              "number": 5,
+              "title": "Année de fabrication",
+              "instructions": [
+                "Doit être un nombre entier.",
+                "Valeur autorisée : 1900 → année prochaine."
+              ]
+            },
+            {
+              "number": 6,
+              "title": "Motorisation",
+              "instructions": [
+                "Valeurs autorisées :",
+                "Essence",
+                "Diesel",
+                "Hybride",
+                "Électrique"
+              ]
+            },
+            {
+              "number": 7,
+              "title": "Description",
+              "instructions": ["Champ optionnel.", "Texte libre."]
+            },
+            {
+              "number": 8,
+              "title": "Dimensions (en cm)",
+              "instructions": [
+                "Chaque dimension doit être un nombre entier entre 50 et 2000 cm :",
+                "Longueur (cm)",
+                "Largeur (cm)",
+                "Hauteur (cm)"
+              ]
+            },
+            {
+              "number": 9,
+              "title": "Poids (en kg)",
+              "instructions": [
+                "Nombre entier.",
+                "Valeur autorisée : 100 à 30 000 kg."
+              ]
+            },
+            {
+              "number": 10,
+              "title": "Quantité",
+              "instructions": ["Nombre entier.", "Valeur autorisée : 1 à 100."]
+            },
+            {
+              "number": 11,
+              "title": "Prix unitaire",
+              "instructions": ["Nombre décimal.", "Valeur minimale : 0."]
+            },
+            {
+              "number": 12,
+              "title": "Devise",
+              "instructions": [
+                "Valeurs autorisées :",
+                "EUR",
+                "USD",
+                "CAD",
+                "CHF",
+                "GBP",
+                "XOF"
+              ]
+            },
+            {
+              "number": 13,
+              "title": "Prix Fret maritime",
+              "instructions": ["Nombre positif.", "Valeur minimale : 0."]
+            },
+            {
+              "number": 14,
+              "title": "Assurance transport maritime",
+              "instructions": ["Nombre positif.", "Valeur minimale : 0."]
+            }
           ]
-        },
-        {
-          "number": 2,
-          "title": "Marque",
-          "instructions": [
-            "Champ obligatoire.",
-            "Texte entre 2 et 100 caractères.",
-            "Exemples valides : Toyota, Mercedes-Benz, Peugeot"
-          ]
-        },
-        {
-          "number": 3,
-          "title": "Kilométrage",
-          "instructions": [
-            "Obligatoire pour les véhicules d’occasion.",
-            "Doit être un nombre entier.",
-            "Valeur autorisée : 0 à 1 000 000 km."
-          ]
-        },
-        {
-          "number": 4,
-          "title": "Puissance fiscale",
-          "instructions": ["Nombre entier.", "Valeur autorisée : 1 à 50 CV."]
-        },
-        {
-          "number": 5,
-          "title": "Année de fabrication",
-          "instructions": [
-            "Doit être un nombre entier.",
-            "Valeur autorisée : 1900 → année prochaine."
-          ]
-        },
-        {
-          "number": 6,
-          "title": "Motorisation",
-          "instructions": [
-            "Valeurs autorisées :",
-            "Essence",
-            "Diesel",
-            "Hybride",
-            "Électrique"
-          ]
-        },
-        {
-          "number": 7,
-          "title": "Description",
-          "instructions": ["Champ optionnel.", "Texte libre."]
-        },
-        {
-          "number": 8,
-          "title": "Dimensions (en cm)",
-          "instructions": [
-            "Chaque dimension doit être un nombre entier entre 50 et 2000 cm :",
-            "Longueur (cm)",
-            "Largeur (cm)",
-            "Hauteur (cm)"
-          ]
-        },
-        {
-          "number": 9,
-          "title": "Poids (en kg)",
-          "instructions": [
-            "Nombre entier.",
-            "Valeur autorisée : 100 à 30 000 kg."
-          ]
-        },
-        {
-          "number": 10,
-          "title": "Quantité",
-          "instructions": ["Nombre entier.", "Valeur autorisée : 1 à 100."]
-        },
-        {
-          "number": 11,
-          "title": "Prix unitaire",
-          "instructions": ["Nombre décimal.", "Valeur minimale : 0."]
-        },
-        {
-          "number": 12,
-          "title": "Devise",
-          "instructions": [
-            "Valeurs autorisées :",
-            "EUR",
-            "USD",
-            "CAD",
-            "CHF",
-            "GBP",
-            "XOF"
-          ]
-        },
-        {
-          "number": 13,
-          "title": "Prix Fret maritime",
-          "instructions": ["Nombre positif.", "Valeur minimale : 0."]
-        },
-        {
-          "number": 14,
-          "title": "Assurance transport maritime",
-          "instructions": ["Nombre positif.", "Valeur minimale : 0."]
         }
       ]
     }

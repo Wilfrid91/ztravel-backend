@@ -1,112 +1,131 @@
 {
-  "chapters": [
+  "image": null,
+  "title": "Guide utilisateur — Saisie des produits",
+  "subtitle": "Chaque règle correspond aux validations appliquées automatiquement lors de l'envoi du formulaire.",
+  "sections": [
     {
-      "title": "Guide utilisateur – Saisie des produits",
-      "description": "Ce guide vous explique comment remplir correctement chaque champ du formulaire véhicule. Chaque règle correspond aux validations appliquées automatiquement lors de l’envoi du formulaire.",
-      "steps": [
+      "id": 1,
+      "title": "Règles de saisie des champs",
+      "anchor": "regles-saisie-champs",
+      "icon": "📝",
+      "subsections": [
         {
-          "number": 1,
-          "title": "Liste des produits",
-          "instructions": ["Vous devez saisir au moins un produit."]
-        },
-        {
-          "number": 2,
-          "title": "Nom du produit",
-          "instructions": [
-            "Champ obligatoire.",
-            "Texte entre 2 et 200 caractères.",
-            "Exemples valides : \"Chaise en bois\", \"Ordinateur portable Lenovo\"."
+          "id": "1.1",
+          "title": "Produits : champs, formats et limites",
+          "anchor": "produits-champs-formats-limites",
+          "description": "Ce guide vous explique comment remplir correctement chaque champ du formulaire véhicule. Chaque règle correspond aux validations appliquées automatiquement lors de l'envoi du formulaire.",
+          "steps": [
+            {
+              "number": 1,
+              "title": "Liste des produits",
+              "instructions": ["Vous devez saisir au moins un produit."]
+            },
+            {
+              "number": 2,
+              "title": "Nom du produit",
+              "instructions": [
+                "Champ obligatoire.",
+                "Texte entre 2 et 200 caractères.",
+                "Exemples valides : \"Chaise en bois\", \"Ordinateur portable Lenovo\"."
+              ]
+            },
+            {
+              "number": 3,
+              "title": "Description",
+              "instructions": [
+                "Obligatoire pour les véhicules d'occasion.",
+                "Doit être un nombre entier.",
+                "Valeur autorisée : 0 à 1 000 000 km."
+              ]
+            },
+            {
+              "number": 4,
+              "title": "Dimensions (en cm)",
+              "instructions": [
+                "Chaque dimension est optionnelle mais doit respecter les valeurs suivantes :",
+                "Longueur : 1 à 2000 cm",
+                "Largeur : 1 à 2000 cm",
+                "Hauteur : 1 à 2000 cm"
+              ]
+            },
+            {
+              "number": 5,
+              "title": "Poids (en kg)",
+              "instructions": [
+                "Optionnel.",
+                "Doit être compris entre 0.1 et 30000 kg."
+              ]
+            },
+            {
+              "number": 6,
+              "title": "Quantité",
+              "instructions": [
+                "Champ obligatoire.",
+                "Nombre entier entre 1 et 9999."
+              ]
+            },
+            {
+              "number": 7,
+              "title": "Nombre de colis (numberOfBox)",
+              "instructions": ["Optionnel.", "Nombre entier entre 1 et 9999."]
+            },
+            {
+              "number": 8,
+              "title": "Prix unitaire",
+              "instructions": [
+                "Champ obligatoire.",
+                "Nombre décimal supérieur à 0.01."
+              ]
+            },
+            {
+              "number": 9,
+              "title": "Devise",
+              "instructions": [
+                "Valeurs autorisées :",
+                "EUR",
+                "USD",
+                "CAD",
+                "CHF",
+                "GBP",
+                "XOF",
+                "XAF"
+              ]
+            },
+            {
+              "number": 10,
+              "title": "Fret maritime (oceanFreight)",
+              "instructions": ["Nombre positif.", "Valeur par défaut : 0."]
+            },
+            {
+              "number": 11,
+              "title": "Assurance",
+              "instructions": ["Nombre positif.", "Valeur par défaut : 0."]
+            },
+            {
+              "number": 12,
+              "title": "Devise du shipping",
+              "instructions": [
+                "Valeurs autorisées :",
+                "EUR",
+                "USD",
+                "CAD",
+                "CHF",
+                "GBP",
+                "XOF"
+              ]
+            },
+            {
+              "number": 13,
+              "title": "Incoterm",
+              "instructions": [
+                "Valeurs autorisées :",
+                "EXW",
+                "FOB",
+                "CIF",
+                "CFR"
+              ]
+            }
           ]
-        },
-        {
-          "number": 3,
-          "title": "Description",
-          "instructions": [
-            "Obligatoire pour les véhicules d’occasion.",
-            "Doit être un nombre entier.",
-            "Valeur autorisée : 0 à 1 000 000 km."
-          ]
-        },
-        {
-          "number": 4,
-          "title": "Dimensions (en cm)",
-          "instructions": [
-            "Chaque dimension est optionnelle mais doit respecter les valeurs suivantes :",
-            "Longueur : 1 à 2000 cm",
-            "Largeur : 1 à 2000 cm",
-            "Hauteur : 1 à 2000 cm"
-          ]
-        },
-        {
-          "number": 5,
-          "title": "Poids (en kg)",
-          "instructions": [
-            "Optionnel.",
-            "Doit être compris entre 0.1 et 30000 kg."
-          ]
-        },
-        {
-          "number": 6,
-          "title": "Quantité",
-          "instructions": [
-            "Champ obligatoire.",
-            "Nombre entier entre 1 et 9999."
-          ]
-        },
-        {
-          "number": 7,
-          "title": "Nombre de colis (numberOfBox)",
-          "instructions": ["Optionnel.", "Nombre entier entre 1 et 9999."]
-        },
-        {
-          "number": 8,
-          "title": "Prix unitaire",
-          "instructions": [
-            "Champ obligatoire.",
-            "Nombre décimal supérieur à 0.01."
-          ]
-        },
-        {
-          "number": 9,
-          "title": "Devise",
-          "instructions": [
-            "Valeurs autorisées :",
-            "EUR",
-            "USD",
-            "CAD",
-            "CHF",
-            "GBP",
-            "XOF",
-            "XAF"
-          ]
-        },
-        {
-          "number": 10,
-          "title": "Fret maritime (oceanFreight)",
-          "instructions": ["Nombre positif.", "Valeur par défaut : 0."]
-        },
-        {
-          "number": 11,
-          "title": "Assurance",
-          "instructions": ["Nombre positif.", "Valeur par défaut : 0."]
-        },
-        {
-          "number": 12,
-          "title": "Devise du shipping",
-          "instructions": [
-            "Valeurs autorisées :",
-            "EUR",
-            "USD",
-            "CAD",
-            "CHF",
-            "GBP",
-            "XOF"
-          ]
-        },
-        {
-          "number": 13,
-          "title": "Incoterm",
-          "instructions": ["Valeurs autorisées :", "EXW", "FOB", "CIF", "CFR"]
         }
       ]
     }

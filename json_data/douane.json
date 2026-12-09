@@ -207,7 +207,7 @@
       "id": 4,
       "title": "Comment la douane, Benin Control SA et Benin Manutention travaillent ensemble ?",
       "anchor": "comment-douane-benin-control-travaillent",
-      "description": "Étapes du processus de dédouanement .",
+      "description": "Étapes du processus de dédouanement :",
       "steps": [
         {
           "number": 1,
@@ -306,16 +306,7 @@
       "remark": [
         {
           "type": "info",
-          "text": "Liste des documents obligatoires :",
-          "details": {
-            "list": [
-              "Connaissement (BL)",
-              "AVD",
-              "Facture commerciale",
-              "Liste de colisage",
-              "BAD"
-            ]
-          }
+          "text": "Liste des documents obligatoires: Connaissement (BL), attestation de vérification documentaire(AVD), facture commerciale, liste de colisage, bon à délivrer(BAD)"
         }
       ]
     }

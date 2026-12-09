@@ -52,7 +52,6 @@ const sanitizeXSS = (req, res, next) => {
 import authenticationRouter from './routes/authenticationRoutes.js'
 import authorizationRouter from './routes/authorizationRoutes.js'
 import businessAppRouter from './routes/businessAppRoutes.js'
-import mtnCallbackRouter from './routes/mtnAppRoutes.js'
 import fedaPayCallbackRouter from './routes/FedaPayCallbackRoutes.js'
 import freemiumRouter from './routes/freemuimRoutes.js'
 
@@ -108,7 +107,7 @@ app.use(
 // Le navigateur envoie une requête OPTIONS (preflight) avant les requêtes CORS avec cookies.
 // Cette route répond à TOUTES les requêtes OPTIONS et renvoie les bons headers CORS.
 // Sans cette ligne, Chrome bloque les requêtes POST/PUT/DELETE cross-domain.
-app.options(/.*/, cors())
+//app.options(/.*/, cors())
 
 app.use(cookieParser(process.env.JWT_SECRET)) // Active la lecture des cookies & la vérification cryptographique des cookies signés (signed: true)
 app.use(morgan('tiny')) //Morgan permet de définir un format personnalisé avec morgan.format().

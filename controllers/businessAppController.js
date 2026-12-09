@@ -1,3 +1,5 @@
+//import CheckList from '../models/Checklist.js' // replace "avantDePartir.js" model
+import CheckList from '../models/CheckList1-1.js'
 import Tab2DataModel from '../models/Tab2.js'
 import Tab3DataModel from '../models/Douane.js'
 import Tab2AvdDataModel from '../models/Tab2AvdData.js'
@@ -7,7 +9,6 @@ import Catalog from '../models/Catalog.js'
 import CGU from '../models/CGU.js'
 import JetonImpression from '../models/JetonImpression.js'
 import UserGuideAVD from '../models/UserGuideAVD.js'
-import CheckList from '../models/Checklist.js' // replace "avantDePartir.js" model
 import FreeSimulation from '../models/freeSimulation.js'
 import { StatusCodes } from 'http-status-codes'
 import { findBestCodeSH } from '../utils/pdfService.js'
@@ -36,25 +37,33 @@ import { PNG } from 'pngjs'
 const ALLOWED_MIME_TYPES = new Set(['image/jpeg', 'image/png'])
 const MAX_IMAGE_SIZE = 2 * 1024 * 1024 // 2 Mo
 
-export const getBeforeLeaving = async (req, res, next) => {
+export const getBeforeLeaving = async (req, res) => {
   try {
-    const tableOfContent = await CheckList.find().sort({ _id: 1 })
-    if (!tableOfContent || tableOfContent.length === 0) {
+    // find() returne un tableau
+    // La collection Mongo contient réellement plusieurs documents :
+    // [
+    //  { title: 'Guide Chine', ... },
+    //  { title: 'Guide Japon', ... },
+    //  { title: 'Guide Corée', ... }
+    // ]
+
+    const guide = await CheckList.findOne().sort({ _id: 1 }).lean()
+    if (!guide) {
       return res
         .status(StatusCodes.NOT_FOUND)
-        .json({ error: 'TAB1 non trouvée' })
+        .json({ message: 'TAB1 non trouvée' })
     }
 
-    res.status(StatusCodes.OK).json({
-      guide: tableOfContent,
-    })
+    res.status(StatusCodes.OK).json(guide)
   } catch (error) {
-    console.log(error)
-    res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({ error: error.message })
+    console.error('Erreur lors de la réupération du guide:', error)
+    res
+      .status(StatusCodes.INTERNAL_SERVER_ERROR)
+      .json({ message: 'Erreur interne au serveur' })
   }
 }
 
-export const getTab2Data = async (req, res, next) => {
+export const getTab2Data = async (req, res) => {
   try {
     // ✅ Utilise findOne() pour récupérer UN SEUL document
     // le plus ancien avec .sort({ _id: 1 })).
@@ -65,39 +74,41 @@ export const getTab2Data = async (req, res, next) => {
      */
     if (!tab2Document) {
       return res.status(StatusCodes.NOT_FOUND).json({
-        error: 'Aucun document Tab2 trouvé.',
+        message: 'TAB2 non trouvée',
       })
     }
-    return res.status(StatusCodes.OK).json(tab2Document.chapters || [])
+    //return res.status(StatusCodes.OK).json(tab2Document.chapters || [])
+    return res.status(StatusCodes.OK).json(tab2Document)
   } catch (error) {
-    console.log(error)
-    res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({ error: error.message })
+    console.error('Erreur lors de la récupération de Tab2', error)
+    res
+      .status(StatusCodes.INTERNAL_SERVER_ERROR)
+      .json({ message: 'Erreur interne au serveur' })
   }
 }
 
-export const GetCustomerCatalog = async (req, res, next) => {
+export const GetCustomerCatalog = async (req, res) => {
   try {
+    // Find return un tableau
     const cards = await Catalog.find().sort({ _id: 1 })
     /**
      * res.status.json
      * API propre, codes HTTP, réponses structurées
      */
-    if (!cards || cards.length === 0) {
+    if (!cards) {
       return res
         .status(StatusCodes.NOT_FOUND)
-        .json({ error: 'CGU non trouvée' })
+        .json({ message: 'Catalogue non trouvée' })
     }
 
     console.log({ cards })
 
-    return res.status(StatusCodes.OK).json({
-      cards,
-    })
+    return res.status(StatusCodes.OK).json({ cards })
   } catch (error) {
-    console.log(error)
+    console.error('Erreur lors de la récupération du catalogue', error)
     return res
       .status(StatusCodes.INTERNAL_SERVER_ERROR)
-      .json({ error: error.message })
+      .json({ message: 'Erreur interne au serveur' })
   }
 }
 // Customer form generated from Server and to Client with Captcha
@@ -352,23 +363,28 @@ export const validateUploadedProductPhoto = async (req, res, next) => {
 }
 
 /**
- *
+ * TAB3
  * @param {*} req
  * @param {*} res
  * @param {*} next
  */
-export const getCustomsData = async (req, res, next) => {
+export const getCustomsData = async (req, res) => {
   try {
     const tab3Document = await Tab3DataModel.findOne().sort({ _id: 1 }).lean()
     if (!tab3Document) {
       return res.status(StatusCodes.NOT_FOUND).json({
-        error: 'Aucun document Tab3 trouvé.',
+        message: 'Aucun document Tab3 trouvé.',
       })
     }
     return res.status(StatusCodes.OK).json(tab3Document)
   } catch (error) {
-    console.log(error)
-    res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({ error: error.message })
+    console.error(
+      'Erreur lors de la récupération des données guide douane',
+      error,
+    )
+    res
+      .status(StatusCodes.INTERNAL_SERVER_ERROR)
+      .json({ message: 'Erreur interne au serveur' })
   }
 }
 
@@ -777,6 +793,7 @@ export const isCustomerConsent = async (req, res) => {
   })
 }
 
+// AVD USER GUIDE
 export const getUserGuide = async (req, res) => {
   try {
     // findOne() ne renvoie qu’un seul document
@@ -784,14 +801,20 @@ export const getUserGuide = async (req, res) => {
 
     if (!userGuideData) {
       return res.status(StatusCodes.NOT_FOUND).json({
-        error: 'Aucun document UserGuideAVD trouvé.',
+        message: 'Aucun document UserGuideAVD trouvé.',
       })
     }
     console.log('USERGUIDE', userGuideData)
 
-    return res.status(StatusCodes.OK).json(userGuideData.chapters || [])
+    return res.status(StatusCodes.OK).json(userGuideData)
   } catch (error) {
-    console.error(error)
+    console.error(
+      "Erreur lors de la récupération du user guive de l'AVD",
+      error,
+    )
+    res
+      .status(StatusCodes.INTERNAL_SERVER_ERROR)
+      .json({ message: 'Erreur interne au serveur' })
   }
 }
 
@@ -811,9 +834,15 @@ export const simulatorPage = async (req, res) => {
         error: 'Aucun document simulatorPage trouvé.',
       })
     }
-    return res.status(StatusCodes.OK).json(incotermData.chapters || [])
+    return res.status(StatusCodes.OK).json(incotermData)
   } catch (error) {
-    res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({ error: error.message })
+    console.error(
+      'Erreur lors de la récupération du get started du simulateur',
+      error,
+    )
+    res
+      .status(StatusCodes.INTERNAL_SERVER_ERROR)
+      .json({ message: 'Erreur interne au serveur' })
   }
 }
 
@@ -824,7 +853,7 @@ export const simulatorPage = async (req, res) => {
  * @param {*} next
  * @returns
  */
-export const getSimulatorTab2 = async (req, res, next) => {
+export const getSimulatorTab2 = async (req, res) => {
   try {
     const simulatorData = await Tab2AvdDataModel.findOne()
       .sort({ _id: 1 })
@@ -835,10 +864,16 @@ export const getSimulatorTab2 = async (req, res, next) => {
       })
     }
 
-    return res.status(StatusCodes.OK).json(simulatorData.chapters || [])
+    console.log('#####', simulatorData)
+    return res.status(StatusCodes.OK).json(simulatorData)
   } catch (error) {
-    console.log(error)
-    res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({ error: error.message })
+    console.log(
+      'Erreur lors de la récupération du guide simulateur produit',
+      error,
+    )
+    res
+      .status(StatusCodes.INTERNAL_SERVER_ERROR)
+      .json({ message: 'Erreur interne au serveur' })
   }
 }
 
@@ -860,10 +895,15 @@ export const getSimulatorTab3 = async (req, res, next) => {
       })
     }
 
-    return res.status(StatusCodes.OK).json(simulatorData.chapters || [])
+    return res.status(StatusCodes.OK).json(simulatorData)
   } catch (error) {
-    console.log(error)
-    res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({ error: error.message })
+    console.log(
+      'Erreur lors de la récupération du guide simulateur véhicule',
+      error,
+    )
+    res
+      .status(StatusCodes.INTERNAL_SERVER_ERROR)
+      .json({ message: 'Erreur interne au serveur' })
   }
 }
 
@@ -926,9 +966,9 @@ export const searchCodeSH = async (req, res) => {
 
     return res.status(StatusCodes.OK).json(best)
   } catch (error) {
-    console.error(error)
+    console.error('Erreur recherche code SH', error)
     res
       .status(StatusCodes.INTERNAL_SERVER_ERROR)
-      .json({ error: 'Erreur recherche code SH' })
+      .json({ error: 'Erreur interne au serveur' })
   }
 }

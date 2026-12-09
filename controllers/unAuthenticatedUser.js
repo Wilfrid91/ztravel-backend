@@ -87,13 +87,13 @@ export const NonAuthCustomerForm = async (req, res) => {
     // Double vérification (ceinture + bretelles)
     if (!message || message.trim().length < 10) {
       return res.status(StatusCodes.BAD_REQUEST).json({
-        msg: 'Le message doit contenir au moins 10 caractères',
+        message: 'Le message doit contenir au moins 10 caractères',
       })
     }
 
     if (message.length > 500) {
       return res.status(StatusCodes.BAD_REQUEST).json({
-        msg: 'Le message ne doit pas dépasser 500 caractères',
+        message: 'Le message ne doit pas dépasser 500 caractères',
       })
     }
 
@@ -173,7 +173,7 @@ export const NonAuthCustomerForm = async (req, res) => {
     })
   } catch (error) {
     console.error('Erreur lors de la soumission du formulaire:', error)
-    res.status(500).json({
+    res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
       error:
         'Une erreur est survenue lors de la soumission du formulaire. Veuillez réessayer plus tard.',
     })

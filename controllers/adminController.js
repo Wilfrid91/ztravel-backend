@@ -707,7 +707,9 @@ export const disableUser = async (req, res) => {
     const userId = req.params.selectedId
     const deletedUser = await User.findByIdAndDelete(userId)
     if (!deletedUser) {
-      return res.status(404).json({ message: 'Utilisateur introuvable' })
+      return res
+        .status(StatusCodes.NOT_FOUND)
+        .json({ message: 'Utilisateur introuvable' })
     }
     res
       .status(StatusCodes.OK)

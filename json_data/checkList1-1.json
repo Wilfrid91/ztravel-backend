@@ -1,0 +1,345 @@
+{
+  "image": "/img/background-2.jpeg",
+  "title": "Guide pour voyager en Chine",
+  "subtitle": "Toutes les étapes essentielles pour préparer votre séjour : connexion, paiements, matériel et organisation.",
+  "sections": [
+    {
+      "id": 1,
+      "title": "Préparer son téléphone et Internet",
+      "anchor": "preparer-telephone-internet",
+      "icon": "📱",
+      "subsections": [
+        {
+          "id": "1.1",
+          "title": "Installer, configurer et tester votre VPN",
+          "anchor": "installer-configurer-tester-vpn",
+          "description": "Un VPN crée une connexion sécurisée entre votre téléphone et le reste du monde, et vous permet d'accéder aux sites et applications bloqués en Chine. Astrill fait partie des solutions les plus fiables pour les voyageurs, mais l'essentiel est de l'installer AVANT le départ : une fois sur place, sans VPN fonctionnel, impossible de télécharger quoi que ce soit.",
+          "images": ["/img/AstrillSetup-1.1.jpg"],
+          "steps": [
+            {
+              "number": 1,
+              "title": "Télécharger Astrill",
+              "instructions": [
+                "Ouvrez l'App Store (iPhone) ou le Play Store (Android) et téléchargez Astrill VPN Client.",
+                "Appuyez sur le bouton + en haut à droite pour créer un profil."
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Créer un compte Astrill",
+              "instructions": [
+                "Inscrivez-vous sur astrill.com.",
+                "Un abonnement est nécessaire pour utiliser Astrill sur iPhone."
+              ]
+            },
+            {
+              "number": 3,
+              "title": "Ouvrir l'application et se connecter",
+              "instructions": [
+                "Connectez-vous avec vos identifiants Astrill.",
+                "Activez le mode 'Always On' pour rester protégé en permanence."
+              ]
+            },
+            {
+              "number": 4,
+              "title": "Choisir un serveur VPN",
+              "instructions": [
+                "Sélectionnez un serveur proche de la Chine pour une meilleure vitesse : Singapour, Taïwan ou Japon.",
+                "Le mode 'Smart Mode' permet d'exclure certains sites locaux du VPN."
+              ]
+            },
+            {
+              "number": 5,
+              "title": "Tester la connexion",
+              "instructions": [
+                "Testez la sécurité ou la vitesse directement dans l'application.",
+                "Astrill est payant mais propose une courte période d'essai."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "title": "Alternatives au VPN classique",
+          "anchor": "alternatives-vpn-classique",
+          "description": "Certaines eSIM comme Holafly intègrent un VPN directement dans leur forfait. Cela évite d'installer un VPN séparé et simplifie la connexion dès l'arrivée en Chine.",
+          "remark": [
+            "Une vérification d'identité peut être demandée selon la région."
+          ]
+        },
+        {
+          "id": "1.3",
+          "title": "Connexion Internet dès l'atterrissage",
+          "anchor": "connexion-internet-des-l-atterrissage",
+          "description": "En Chine, tout passe par le téléphone : taxi, train, paiement, réservations… Avoir Internet dès l'atterrissage n'est pas un confort, c'est une nécessité. La solution la plus simple consiste à acheter une eSIM avant le départ, depuis l'application Trip.com par exemple (plusieurs forfaits selon la durée et la quantité de données). Certaines incluent même un VPN intégré. Vérifiez la compatibilité eSIM de votre téléphone : composez *#06#, si un IMEI apparaît, votre appareil est compatible. Un pass Internet international auprès de votre opérateur est une alternative, sans quoi l'itinérance peut être facturée à des tarifs très élevés.",
+          "remark": [
+            "Évitez les VPN gratuits : beaucoup revendent vos données."
+          ],
+          "images": ["/img/Esim.jpeg"]
+        },
+        {
+          "id": "1.4",
+          "title": "Communiquer sans Internet avec l'app Traduire (iOS)",
+          "anchor": "communiquer-sans-internet-app-traduire",
+          "description": "En cas de forfait épuisé ou d'absence de réseau, l'application Traduire d'iOS permet d'échanger en mandarin même hors ligne, à condition d'avoir téléchargé la langue avant le départ. Écrivez votre message dans votre langue, puis présentez la traduction à votre interlocuteur.",
+          "remark": ["Téléchargez les langues avant votre départ."],
+          "images": [
+            "/img/LanguageDownload-1.0.jpg",
+            "/img/Wi-FiOff-1.0.jpg",
+            "/img/CellularOff-1.0.jpg",
+            "/img/Translate-1.0.jpg"
+          ],
+          "steps": [
+            {
+              "number": 1,
+              "title": "Ouvrir l'app Traduire",
+              "instructions": [
+                "Ouvrez l'application Traduire sur votre iPhone."
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Télécharger le Mandarin",
+              "instructions": [
+                "Allez dans Réglages → Apps → Traduire → Langues téléchargées.",
+                "Sélectionnez Chinois (Mandarin, Simplifié)."
+              ]
+            },
+            {
+              "number": 3,
+              "title": "Désactiver le Wi-Fi",
+              "instructions": [
+                "Allez dans Réglages → Wi-Fi → Désactivez le Wi-Fi."
+              ]
+            },
+            {
+              "number": 4,
+              "title": "Désactiver les données cellulaires",
+              "instructions": [
+                "Allez dans Réglages → Données cellulaires → Désactivez le réseau cellulaire."
+              ]
+            },
+            {
+              "number": 5,
+              "title": "Tester la traduction hors ligne",
+              "instructions": [
+                "Ouvrez l'app Traduire et saisissez un texte en Français.",
+                "L'application le traduit en Mandarin même sans Internet."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Paiement et Communication",
+      "anchor": "paiement-communication",
+      "icon": "💳",
+      "subsections": [
+        {
+          "id": "2.1",
+          "title": "Les apps indispensables pour payer et communiquer",
+          "anchor": "apps-indispensables-paiement-communication",
+          "description": "Alipay et WeChat sont incontournables en Chine : messagerie, paiement, réservations, taxis, eSIM… WeChat est généralement plus utilisée, mais les deux sont indispensables. Installez-les et configurez-les avant le départ. Le principe du paiement : le commerçant affiche son QR code, vous le scannez avec la fonction Scan, vous validez le montant, le paiement est instantané. Le système fonctionne même après votre retour dans votre pays, tant que votre compte dispose d'un solde ou d'une carte valide. Alipay et WeChat intègrent aussi des mini-apps : paiement, taxis, achats, transports, services administratifs… de véritables super-applications.",
+          "remark": [
+            "Renseignez-vous auprès de votre banque pour vérifier si votre carte est compatible.",
+            "WeChat est messagerie + réseaux sociaux ; WeChat Pay est son système de paiement. Alipay et WeChat Pay fonctionnent principalement par QR code.",
+            "Les deux apps remplacent plusieurs services du quotidien grâce à leurs mini-apps."
+          ],
+          "images": ["/img/Alipay-1.0.jpg", "/img/Wechat-1.1.jpg"],
+          "steps": [
+            {
+              "number": 1,
+              "title": "Télécharger Alipay ou WeChat",
+              "instructions": [
+                "Recherchez et téléchargez l'application dans l'App Store ou Google Play Store."
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Créer un compte",
+              "instructions": [
+                "Ouvrez l'application.",
+                "Entrez votre numéro de téléphone.",
+                "Recevez un code SMS pour valider votre identité.",
+                "Complétez votre profil (nom, prénom, nationalité)."
+              ]
+            },
+            {
+              "number": 3,
+              "title": "Vérifier votre identité",
+              "instructions": [
+                "Obligatoire pour activer les paiements internationaux :",
+                "Passeport.",
+                "Reconnaissance faciale.",
+                "Informations personnelles."
+              ]
+            },
+            {
+              "number": 4,
+              "title": "Ajouter une carte bancaire dans Alipay (Visa, Mastercard, Amex)",
+              "instructions": [
+                "Profil > Moi.",
+                "Carte bancaire.",
+                "Appuyez sur Ajouter la carte bancaire.",
+                "Entrez ou scannez les informations de votre carte.",
+                "Validez avec un code SMS de votre banque."
+              ]
+            },
+            {
+              "number": 5,
+              "title": "Ajouter une carte bancaire dans WeChat (Visa, Mastercard, Amex)",
+              "instructions": [
+                "Profil > Moi.",
+                "Carte bancaire.",
+                "Appuyez sur Ajouter la carte bancaire.",
+                "Entrez ou scannez les informations de votre carte.",
+                "Validez avec un code SMS de votre banque."
+              ]
+            },
+            {
+              "number": 6,
+              "title": "Tester un paiement",
+              "instructions": [
+                "Avant votre départ, testez :",
+                "Un petit paiement.",
+                "Ou un transfert symbolique. Cela vous assure que votre carte est bien acceptée."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2.3",
+          "title": "Informer sa banque avant le départ",
+          "anchor": "informer-banque-avant-depart",
+          "description": "Certains profils de risque (IP, position géographique, montant, devise, comportement inhabituel) peuvent déclencher une alerte antifraude : la banque peut bloquer temporairement votre carte ou refuser la transaction. Prévenir votre banque de votre voyage en Chine avant le départ réduit considérablement les risques de refus sur Alipay ou WeChat Pay.",
+          "remark": [
+            "Gardez toujours un peu de cash sur vous : connexion impossible, batterie déchargée, terminal hors service, paiement refusé… Le cash reste une solution de secours fiable, notamment dans les petits commerces, les marchés et certaines zones rurales."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Préparer son matériel",
+      "anchor": "preparer-materiel",
+      "icon": "🔌",
+      "subsections": [
+        {
+          "id": "3.1",
+          "title": "Smartphone, batterie & prises électriques",
+          "anchor": "smartphone-batterie-prises-electriques",
+          "description": "Alipay, WeChat et leurs mini-programmes sollicitent fortement la batterie (paiements, navigation, QR codes, traductions, réservations). Une batterie externe est fortement recommandée. Pour les vols domestiques chinois, les batteries externes doivent être conformes à la norme China Compulsory Certification (CCC) : les agents de sécurité vérifient la présence du logo CCC, la capacité (généralement limitée à 100 Wh) et l'absence de batterie en soute.",
+          "remark": [
+            "Prise type A : deux broches plates.",
+            "Prise type C : deux broches rondes.",
+            "Prise type I : trois broches en V.",
+            "Des batteries en libre-service sont disponibles partout."
+          ],
+          "images": ["/img/CCCNorm.jpg", "/img/ExternalBattery.jpg"]
+        },
+        {
+          "id": "3.2",
+          "title": "Prises électriques",
+          "anchor": "prises-electriques",
+          "description": "Les prises en Chine sont différentes des standards européens ou africains. Prévoyez des adaptateurs compatibles avec les formats 2 ou 3 broches utilisés sur place. Sans adaptateur, impossible de recharger téléphone, batterie externe ou appareils essentiels.",
+          "images": ["/img/ElectricSocket.jpg"]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Organiser son voyage",
+      "anchor": "organiser-voyage",
+      "icon": "🧭",
+      "subsections": [
+        {
+          "id": "4.1",
+          "title": "Réserver un hôtel ou un billet de train",
+          "anchor": "reserver-hotel-billet-train",
+          "description": "Réservez hôtel ou billets de train avant le départ via Trip.com. S'y prendre plusieurs semaines à l'avance permet d'économiser, de gagner du temps et de voyager sans stress, surtout en période de forte affluence.",
+          "remark": [
+            "Les billets de train sont réservables jusqu'à 7 semaines à l'avance : meilleurs tarifs, pas de files d'attente sur place.",
+            "Ayez l'adresse de votre hôtel en caractères chinois : beaucoup de chauffeurs et de personnels ne lisent pas l'alphabet latin.",
+            "Le passeport est systématiquement demandé à l'enregistrement à l'hôtel (vérification auprès des autorités locales)."
+          ],
+          "images": ["/img/TrainOnPlateform-1.0.jpeg"]
+        },
+        {
+          "id": "4.2",
+          "title": "Rédiger un plan de voyage",
+          "anchor": "rediger-plan-voyage",
+          "description": "Planifier permet d'optimiser votre temps, d'éviter des dépenses inutiles et de profiter pleinement de votre séjour. Le plan de voyage organise vos journées selon les marchands, commerçants ou usines à visiter : moins d'imprévus, plus d'efficacité.",
+          "remark": [
+            "Quelques mots utiles en Mandarin : Désolé : douï-bou-tchi — Toilettes : tsè-souo — Bonjour : Ni hǎo — Merci : Xiè xiè — Combien ? Douo shao qian — De rien : bù kè tchi — Celui-là : Tchu gue — Je veux : bou yao — Délicieux : Hao tchu — Baisser le prix : dà dje ma — OK : hǎo de — Je ne comprends pas : Wǒ bou dǒng — Emmenez-moi ici : Dài wǒ qù zhège dìzhǐ — Oui : Shi dâ — Non : Bou shi — Trop cher : Tai guelà — Baissez un peu : Pien yi dian — Hôtel : Djio djienne — Gare : Houo-cheu-djann — Aéroport : Dji-tchang — Eau : Chouei — Manger : Tcheu — Pas trop épicé : Wǒ bù chī là de"
+          ],
+          "steps": [
+            {
+              "number": 1,
+              "title": "Définir vos objectifs de voyage",
+              "instructions": [
+                "Identifiez clairement ce que vous souhaitez accomplir :",
+                "Rencontrer des fournisseurs.",
+                "Visiter des usines.",
+                "Découvrir des marchés spécifiques.",
+                "Faire du repérage produit.",
+                "Tourisme ou activités personnelles."
+              ]
+            },
+            {
+              "number": 2,
+              "title": "Lister les lieux à visiter",
+              "instructions": [
+                "Marchés (ex : Yiwu, Guangzhou, Foshan, Shenzhen).",
+                "Usines.",
+                "Boutiques spécialisées."
+              ]
+            },
+            {
+              "number": 3,
+              "title": "Organiser vos journées par zones géographiques",
+              "instructions": [
+                "Regroupez vos visites par quartier ou par ville :",
+                "Matin : visites dans le même district.",
+                "Après-midi : marchés proches.",
+                "Soir : retour à l'hôtel ou rendez-vous."
+              ]
+            },
+            {
+              "number": 4,
+              "title": "Prévoir des marges de sécurité",
+              "instructions": [
+                "Les distances et contrôles peuvent être plus longs qu'en Europe. Laissez toujours :",
+                "30 à 60 minutes entre deux rendez-vous.",
+                "2 heures avant un train.",
+                "3 heures avant un vol."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Résumé",
+      "anchor": "resume",
+      "icon": "✅",
+      "subsections": [
+        {
+          "id": "5.1",
+          "title": "Pour finir",
+          "anchor": "pour-finir",
+          "description": "Vous avez appris à :",
+          "items": [
+            "Installer, configurer et tester un VPN",
+            "Configurer l'application de traduction",
+            "Installer et configurer Alipay et WeChat",
+            "Préparer les accessoires indispensables",
+            "Rédiger un plan de voyage"
+          ]
+        }
+      ]
+    }
+  ]
+}
