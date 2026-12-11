@@ -16,14 +16,14 @@ export const register = async (req, res) => {
     if (!nom || !prenom || !email || !password || !repassword) {
       return res
         .status(StatusCodes.BAD_REQUEST)
-        .json({ msg: 'Veuillez remplir tous les champs' })
+        .json({ message: 'Veuillez remplir tous les champs' })
     }
 
     // Check for same passwords
     if (password !== repassword) {
       return res
         .status(StatusCodes.BAD_REQUEST)
-        .json({ msg: 'Les mots de passe ne correspondent pas' })
+        .json({ message: 'Les mots de passe ne correspondent pas' })
     }
 
     // Vérification unicité email
@@ -31,7 +31,7 @@ export const register = async (req, res) => {
 
     if (emailAlreadyExists) {
       return res.status(StatusCodes.BAD_REQUEST).json({
-        msg: 'Un compte utilisant cette adresse e‑mail existe déjà',
+        message: 'Un compte utilisant cette adresse e‑mail existe déjà',
       })
     }
 
@@ -56,7 +56,7 @@ export const register = async (req, res) => {
 
     const html = `
         <p>Hi ${user.prenom},</p>
-        <p>Merci d'avoir crée votre compte sur Simudouane.com</p>
+        <p>Merci d'avoir créé votre compte sur simudouane.com</p>
         <p>Cliquez ci-dessous pour vérifier que l'adresse e-mail enregistrée pour vous est correcte. :</p>
         <p><a href="${verificationLink}" style="color:#007aff;font-weight:bold;">Confirmer mon adresse e‑mail</a></p>
         <p>Si vous n'êtes pas à l'origine de cette demande, ignorez cet e‑mail.</p>
@@ -70,12 +70,12 @@ export const register = async (req, res) => {
     })
 
     return res.status(StatusCodes.CREATED).json({
-      msg: ` Votre inscription a bien été prise en compte. Vous devez vérifier votre courriel ${email} pour activer votre compte`,
+      message: ` Votre inscription a bien été prise en compte. Vous devez vérifier votre courriel ${email} pour activer votre compte`,
     })
   } catch (error) {
     console.error(error)
     return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
-      msg: "Une erreur est survenue lors de l'inscription",
+      message: "Une erreur est survenue lors de l'inscription",
     })
   }
 }
