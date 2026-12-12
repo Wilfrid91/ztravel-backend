@@ -1,9 +1,9 @@
 // validators/authentication.validator.js
 import { body } from 'express-validator'
+import { isDisposableEmail } from '../utils/disposableCheck.js'
 
 export const loginValidator = [
   body('email').trim().normalizeEmail().isEmail().withMessage('Email invalide'),
-
   body('password').trim().notEmpty().withMessage('Mot de passe requis'),
 ]
 // trim() → enlève les espaces
@@ -26,7 +26,17 @@ export const registerValidator = [
     .isLength({ min: 2 })
     .withMessage('Le prénom doit contenir au moins 2 caractères'),
 
-  body('email').trim().normalizeEmail().isEmail().withMessage('Email invalide'),
+  body('email')
+    .trim()
+    .normalizeEmail()
+    .isEmail()
+    .withMessage('Email invalide')
+    .custom((email) => {
+      if (isDisposableEmail(email)) {
+        throw new Error('Les adresses email jetables ne sont pas autorisées')
+      }
+      return true
+    }),
 
   body('password')
     .trim()
