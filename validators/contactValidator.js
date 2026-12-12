@@ -1,4 +1,5 @@
 import { body } from 'express-validator'
+import { isDisposableEmail } from '../utils/disposableCheck.js'
 
 export const contactValidator = [
   // NOM
@@ -14,13 +15,17 @@ export const contactValidator = [
   // EMAIL
   body('email')
     .trim()
-    .notEmpty()
-    .withMessage('L’email est requis')
+    .normalizeEmail()
     .isEmail()
-    .withMessage('Veuillez fournir un email valide')
-    .isLength({ max: 254 })
-    .withMessage('L’email ne doit pas dépasser 100 caractères')
-    .normalizeEmail(),
+    .notEmpty()
+    .isLength({ max: 500 })
+    .withMessage('L’email ne doit pas dépasser 500 caractères')
+    .custom((email) => {
+      if (isDisposableEmail(email)) {
+        throw new Error('Les adresses email jetables ne sont pas autorisées')
+      }
+      return true
+    }),
 
   // TÉLÉPHONE
   body('phone')

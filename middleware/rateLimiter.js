@@ -24,7 +24,7 @@ export const loginLimiter = rateLimit({
   legacyHeaders: false,
 })
 
-// Limite modérée pour register (10 inscriptions / heure)
+// Limite modérée pour register (5 inscriptions / heure)
 // Protection contre:
 // - Création massive de comptes
 // - Spam
@@ -32,7 +32,7 @@ export const loginLimiter = rateLimit({
 // ✅ Rate limit register par email
 export const registerLimiter = rateLimit({
   windowMs: 60 * 60 * 1000,
-  max: 10,
+  max: 5,
   message: { error: "Trop de tentatives d'inscription" },
 })
 
