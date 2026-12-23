@@ -541,17 +541,9 @@ export const generateProductFullPDF = async (
           9.5,
           leftWidth,
         )
-        /*const detailRows = [
-          `Dimensions : ${toText(product.longueurCm)} × ${toText(product.largeurCm)} cm`,
-          `Poids : ${toText(product.poidsKg)} kg`,
-          `Quantité : ${toText(product.quantity)}`,
-          `Cartons : ${toText(product.numberOfBox)}`,
-          `Prix unitaire : ${formatAmount(product.prix)} ${toText(product.devise, '')}`.trim(),
-          `Prix total : ${formatAmount(product.prixTotal)} ${toText(product.devise, '')}`.trim(),
-        ]*/
 
         const detailRows = [
-          `Dimensions : ${pdfSafeText(toText(product.longueurCm))} × ${pdfSafeText(toText(product.largeurCm))} cm`,
+          `Dimensions : ${pdfSafeText(toText(product.longueurCm))} x ${pdfSafeText(toText(product.largeurCm))} x ${pdfSafeText(toText(product.hauteurCm))} cm`,
           `Poids : ${pdfSafeText(toText(product.poidsKg))} kg`,
           `Quantité : ${pdfSafeText(toText(product.quantity))}`,
           `Cartons : ${pdfSafeText(toText(product.numberOfBox))}`,
@@ -713,7 +705,7 @@ export const generateProductFullPDF = async (
         drawSectionTitle(
           `Article ${index + 1} : ${toText(article.nom, 'Article sans nom')}`,
           {
-            color: '#202938',
+            color: '#1A3C8E',
             size: 11,
             space: 490,
             gap: 9,
@@ -841,8 +833,8 @@ export const generateProductFullPDF = async (
 
       doc
         .font('Helvetica-Bold')
-        .fontSize(10.5)
-        .fillColor('#202938')
+        .fontSize(11)
+        .fillColor('#1A3C8E')
         .text('Mention légale', contentX, doc.y, {
           width: contentWidth(),
         })
@@ -850,7 +842,7 @@ export const generateProductFullPDF = async (
 
       doc
         .font('Helvetica')
-        .fontSize(9)
+        .fontSize(10)
         .fillColor('#454D5A')
         .text(legalText, contentX, doc.y, {
           width: contentWidth(),
@@ -1030,647 +1022,33 @@ export const generateMTNMomoRefundPDF = async (tender, customer, qrcode) => {
     }
   })
 }
-/*
-export const generateVehicleFullPDF = async (
-  vehicles,
-  photos,
-  shipping,
-  avdData,
-) => {
-  console.log('{ voitures info } ', { avdData })
-
-  return new Promise(async (resolve, reject) => {
-    try {
-      // 1,4 cm de marge interne sur chaque bord (gauche, haut, droite, bas)
-
-      const doc = new PDFDocumentWithTables({ margin: 40 })
-
-      const stream = new PassThrough()
-
-      const chunks = []
-
-      doc.pipe(stream)
-
-      stream.on('data', (c) => chunks.push(c))
-
-      stream.on('end', () => resolve(Buffer.concat(chunks)))
-
-      stream.on('error', reject)
-
-      // -----------------------------------------------------
-
-      // PAGE COUNTER
-
-      // -----------------------------------------------------
-
-      let currentPage = 1
-
-      let lastHeaderPage = 0
-      const refNumber = generateReference()
-
-      const footerTop = () => doc.page.height - 80
-      const pageContentBottom = () => footerTop() - 20
-
-      // -----------------------------------------------------
-
-      // HEADER
-
-      // -----------------------------------------------------
-
-      function drawHeader(doc) {
-        // Évite les doublons sur la même page
-
-        if (currentPage === lastHeaderPage) return
-
-        lastHeaderPage = currentPage
-
-        const now = new Date()
-
-        const dateStr = now.toLocaleString('fr-FR')
-
-        // X: 40 points() depuis le bord gauche => 515.28 - 40 = 475,28
-
-        // Y: 20 points() depuis le bord haut => 762-20 = 742
-
-        doc.image('assets/logo.png', 40, 20, { width: 70 })
-
-        // Position du texte
-
-        const headerY = 30
-
-        let y = headerY
-
-        // Nom entreprise
-
-        doc
-
-          .fillColor('#1A3C8E')
-
-          .font('Helvetica-Bold')
-
-          .fontSize(14)
-
-          .text('Ztravel Consulting', 130, y, {
-            width: 400,
-
-            align: 'left',
-          })
-
-        y += 18
-
-        // Sous-titre
-
-        doc
-
-          .fillColor('#000')
-
-          .font('Helvetica')
-
-          .fontSize(11)
-
-          .text('Analyse des valeurs en douane (AVD)', 130, y, {
-            width: 400,
-
-            align: 'left',
-          })
-
-        y += 14
-
-        // Date de génération
-
-        doc
-
-          .fontSize(10)
-
-          .fillColor('#444')
-
-          .text(`Document généré le : ${dateStr}`, 130, y, {
-            width: 400,
-
-            align: 'left',
-          })
-
-        // Ligne de séparation
-
-        doc
-
-          .moveTo(40, 80)
-
-          .lineTo(doc.page.width - 40, 80)
-
-          .strokeColor('#cccccc')
-
-          .lineWidth(1)
-
-          .stroke()
-
-        // Position du contenu
-
-        doc.y = 90
-      }
-
-      // -----------------------------------------------------
-
-      // FOOTER
-
-      // -----------------------------------------------------
-
-      function drawFooter(doc) {
-        const pageWidth = doc.page.width
-
-        const pageHeight = doc.page.height // Hauteur A4 FIXE (841.89 pts)
-
-        // Position du texte
-
-        doc
-
-          .moveTo(40, pageHeight - 80)
-
-          .lineTo(pageWidth - 40, pageHeight - 80)
-
-          .strokeColor('#cccccc')
-
-          .lineWidth(1)
-
-          .stroke()
-
-        doc
-
-          .fontSize(9)
-
-          .fillColor('#666')
-
-          .text(`Page ${currentPage}`, 0, pageHeight - 50, {
-            align: 'center',
-          })
-
-        // Compteur simple
-
-        // Référence
-
-        // Dans un footer, tu dois utiliser des coordonnées fixes, car le footer ne dépend pas de doc.y
-
-        doc
-
-          .fontSize(9)
-
-          .fillColor('#444')
-
-          .text(`Référence : ${refNumber}`, 40, pageHeight - 60, {
-            width: 300,
-
-            align: 'left',
-          })
-      }
-
-      // -----------------------------------------------------
-
-      // PAGE ADDED HOOK (LE SEUL QUI DOIT EXISTER)
-
-      // -----------------------------------------------------
-
-      // Fonction pour changer de page (100% maîtrisée)
-
-      function newPage(doc) {
-        drawFooter(doc) // Footer de la page ACTUELLE
-
-        doc.addPage() // Nouvelle page
-
-        currentPage++ // Incrémente le compteur
-
-        drawHeader(doc) // Header de la NOUVELLE page
-
-        doc.y = 100 // ⭐ Réinitialise doc.y (CRUCIAL)
-      }
-
-      function getUsableHeight(doc) {
-        //return doc.page.height - doc.page.margins.bottom - doc.y
-
-        const footerHeight = 100 // zone réservée pour le footer
-
-        return pageContentBottom() - doc.y
-      }
-
-      function ensureSpace(doc, neededHeight) {
-        if (getUsableHeight(doc) < neededHeight) {
-          newPage(doc)
-        }
-      }
-
-      // -----------------------------------------------------
-
-      // PAGE 1
-
-      // -----------------------------------------------------
-
-      drawHeader(doc)
-
-      //doc.y = 80 // Position après le header
-
-      // -----------------------------------------------------
-
-      // LISTE PRODUITS
-
-      // -----------------------------------------------------
-
-      doc.moveDown(1)
-
-      doc
-
-        .fillColor('#1A3C8E')
-
-        .fontSize(12)
-
-        .font('Helvetica-Bold')
-
-        .text('Liste de véhicules', doc.page.margins.left, doc.y, {
-          width: 500,
-
-          align: 'left',
-
-          lineBreak: true,
-        })
-
-      doc.moveDown(1)
-
-      for (let index = 0; index < (vehicles || []).length; index++) {
-        const vehicle = vehicles[index]
-
-        const pageWidth = doc.page.width
-        const left = 40
-        const boxWidth = pageWidth - left * 2
-        const innerPadding = 12
-        const textX = left + innerPadding
-        const textWidth = 300
-        const imageWidth = 150
-        const title = `Véhicule ${index + 1} — ${vehicle.description || 'Description non renseignée'}`
-        const titleHeight = doc
-          .font('Helvetica-Bold')
-          .fontSize(13)
-          .heightOfString(title, {
-            width: boxWidth - innerPadding * 2,
-            lineGap: 2,
-          })
-        const fields = [
-          `Marque : ${vehicle.marque ?? 'N/A'}`,
-          `Type : ${vehicle.type ?? 'N/A'}`,
-          `Année : ${vehicle.anneeFabrication ?? 'N/A'}`,
-          `Motorisation : ${vehicle.motorisation ?? 'N/A'}`,
-          `Description : ${vehicle.description ?? 'N/A'}`,
-          `Puissance fiscale : ${vehicle.puissanceFiscal ?? 'N/A'} cv`,
-          `Kilométrage : ${vehicle.kilometrage ?? 'N/A'} km`,
-          `Dimensions : ${vehicle.longueurCm ?? 'N/A'} × ${vehicle.largeurCm ?? 'N/A'} × ${vehicle.hauteurCm ?? 'N/A'} cm`,
-          `Poids : ${vehicle.poidsKg ?? 'N/A'} kg`,
-          `Quantité : ${vehicle.quantity ?? 'N/A'}`,
-          `Prix unitaire : ${vehicle.prix ?? 'N/A'} ${vehicle.devise ?? ''}`,
-          `Prix total : ${vehicle.prixTotal ?? 'N/A'} ${vehicle.devise ?? ''}`,
-        ]
-        doc.font('Helvetica').fontSize(10)
-        const fieldHeights = fields.map(
-          (field) =>
-            doc.heightOfString(field, {
-              width: textWidth,
-              lineGap: 1,
-            }) + 5,
-        )
-        const textBlockHeight =
-          titleHeight + 12 + fieldHeights.reduce((sum, h) => sum + h, 0)
-        const boxHeight = Math.max(textBlockHeight + innerPadding * 2, 190)
-
-        ensureSpace(doc, boxHeight + 12)
-
-        const boxTop = doc.y
-
-        doc
-
-          .lineWidth(1)
-
-          .strokeColor('#1A3C8E')
-
-          .rect(left, boxTop, boxWidth, boxHeight)
-
-          .stroke()
-
-        let yText = boxTop + innerPadding
-
-        doc
-          .fillColor('#1A3C8E')
-          .fontSize(13)
-          .font('Helvetica-Bold')
-          .text(title, textX, yText, {
-            width: boxWidth - innerPadding * 2,
-            lineGap: 2,
-          })
-
-        yText += titleHeight + 12
-
-        doc.fillColor('#000').font('Helvetica').fontSize(10)
-        for (let fieldIndex = 0; fieldIndex < fields.length; fieldIndex++) {
-          doc.text(fields[fieldIndex], textX, yText, {
-            width: textWidth,
-            lineGap: 1,
-          })
-          yText += fieldHeights[fieldIndex]
-        }
-
-        const file = (photos || []).find(
-          (f) => f.fieldname === `photo_${index}`,
-        )
-
-        if (file) {
-          try {
-            const pngBuffer = await sharp(file.buffer).rotate().png().toBuffer()
-
-            // 40 → marge gauche du bloc, 520 → largeur totale du bloc produit, 180 → largeur maximale de l’image (fit: [180, 180])
-
-            // 10 → marge droite interne
-
-            const xImg = left + boxWidth - 180 - innerPadding
-
-            const yImg = boxTop + Math.max(titleHeight + 24, 42)
-
-            doc.image(pngBuffer, xImg, yImg, { fit: [180, 180] })
-          } catch (err) {
-            doc
-              .fillColor('red')
-              .fontSize(9)
-              .text(
-                'Image illisible',
-                left + boxWidth - imageWidth - innerPadding,
-                boxTop + 20,
-                { width: imageWidth },
-              )
-
-            doc.fillColor('black')
-          }
-        }
-
-        doc.y = boxTop + boxHeight + 12
-      } // end for loop
-
-      // -----------------------------------------------------
-
-      // SHIPPING
-
-      // -----------------------------------------------------
-
-      ensureSpace(doc, 150)
-
-      doc.moveDown(1)
-
-      doc
-
-        .fillColor('#1A3C8E')
-
-        .fontSize(12)
-
-        .font('Helvetica-Bold')
-
-        .text('SHIPPING INFORMATIONS / INCOTERMS', doc.page.margins.left)
-
-      doc.moveDown(1)
-
-      const usableWidth =
-        doc.page.width - doc.page.margins.left - doc.page.margins.right // = 555.28 pts
-
-      // TABLEAU
-
-      const rows = [
-        ['Incoterm', 'Prix HT', 'Prix transport', 'Assurance', 'CIF', 'Devise'],
-
-        [
-          shipping.incoterm,
-
-          shipping.freeOnBoardFromOriginatePort,
-
-          shipping.oceanFreight,
-
-          shipping.insurance,
-
-          shipping.totalOperatingCost,
-
-          shipping.devise,
-        ],
-      ]
-
-      const columnWidths = [85, 80, 100, 80, 95, 75] // largeur totale : 515 points
-
-      drawTable(doc, 40, doc.y, rows, columnWidths, newPage, {
-        headerBackground: '#1A3C8E',
-
-        headerTextColor: '#FFFFFF',
-
-        alternateRowColor: '#EFE',
-
-        rowTextColor: '#000000',
-
-        prepareHeader: () => {
-          doc.font('Helvetica-Bold').fontSize(10)
-        },
-
-        prepareRow: () => {
-          doc.font('Helvetica').fontSize(10)
-        },
-      })
-
-      doc.moveDown(1)
-
-      // -----------------------------------------------------
-
-      // AVD
-
-      // -----------------------------------------------------
-
-      doc
-
-        .fillColor('#1A3C8E')
-
-        .fontSize(12)
-
-        .font('Helvetica-Bold')
-
-        .text('AVD - Analyse des valeurs en douane', doc.page.margins.left)
-
-      //doc.moveDown(1)
-
-      // Utile si code SH introuvable)
-
-      const safe = (value) =>
-        typeof value === 'number' ? formatXOF(value) : 'N/A'
-
-      for (let i = 0; i < (avdData || []).length; i++) {
-        const a = avdData[i]
-
-        ensureSpace(doc, 200)
-
-        const tableRows = [
-          ['Élément', 'Montant / taux'],
-          ['Droit de douane', safe(a.DD)],
-          ['TVA', safe(a.TVA)],
-          ['Taxe statistique', safe(a.TSTAT)],
-          ['Taux DD', a.tauxDD != null ? `${a.tauxDD}%` : 'N/A'],
-          ['Timbre douanier (TD)', safe(a.TD)],
-          ['Total taxes véhicule', safe(a.totalTaxes)],
-        ]
-        const columnWidths = [300, doc.page.width - 80 - 300]
-
-        doc
-          .font('Helvetica-Bold')
-          .fontSize(11)
-          .fillColor('#000')
-          .text(
-            `Détail des taxes voiture ${i + 1} : ${a.marque || 'Marque non renseignée'}`,
-            40,
-            doc.y,
-            {
-              width: doc.page.width - 80,
-            },
-          )
-        doc.moveDown(0.5)
-
-        drawTable(doc, 40, doc.y, tableRows, columnWidths, newPage, {
-          headerBackground: '#1A3C8E',
-          headerTextColor: '#FFFFFF',
-          alternateRowColor: '#EFEFEF',
-          rowTextColor: '#000000',
-          prepareHeader: () => {
-            doc.font('Helvetica-Bold').fontSize(10)
-          },
-          prepareRow: () => {
-            doc.font('Helvetica').fontSize(10)
-          },
-        })
-
-        doc.moveDown(1)
-      }
-
-      // TOTAL GÉNÉRAL
-
-      ensureSpace(doc, 200)
-
-      doc
-
-        .font('Helvetica-Bold')
-
-        .fontSize(12)
-
-        .text('Total général des taxes', 40, doc.y)
-
-      const totals = {
-        //totalCIF: avdData.reduce((s, v) => s + Number(v.CIF), 0),
-
-        totalDD: (avdData || []).reduce((s, v) => s + Number(v.DD || 0), 0),
-
-        totalTVA: (avdData || []).reduce((s, v) => s + Number(v.TVA || 0), 0),
-
-        totalTSTAT: (avdData || []).reduce(
-          (s, v) => s + Number(v.TSTAT || 0),
-          0,
-        ),
-
-        totalTD: (avdData || []).reduce((s, v) => s + Number(v.TD || 0), 0),
-
-        totalTaxes: (avdData || []).reduce(
-          (s, v) => s + Number(v.totalTaxes || 0),
-          0,
-        ),
-      }
-
-      const totalRows = [
-        ['Élément', 'Montant total'],
-        ['Total DD', safe(totals.totalDD)],
-        ['Total TVA', safe(totals.totalTVA)],
-        ['Total taxe statistique', safe(totals.totalTSTAT)],
-        ['Total timbre douanier (TD)', safe(totals.totalTD)],
-        ['Total taxes globales', safe(totals.totalTaxes)],
-      ]
-      const totalColumnWidths = [300, doc.page.width - 80 - 300]
-
-      drawTable(doc, 40, doc.y, totalRows, totalColumnWidths, newPage, {
-        headerBackground: '#1A3C8E',
-        headerTextColor: '#FFFFFF',
-        alternateRowColor: '#EFEFEF',
-        rowTextColor: '#000000',
-        prepareHeader: () => {
-          doc.font('Helvetica-Bold').fontSize(10)
-        },
-        prepareRow: () => {
-          doc.font('Helvetica').fontSize(10)
-        },
-      })
-
-      // MENTION LEGAL
-
-      // text() attend (texte, x, y, options).
-
-      doc.moveDown(2)
-
-      doc
-
-        .font('Helvetica-Bold')
-
-        .fontSize(12)
-
-        .text('Mention légale : ', 40, doc.y, {
-          width: 500,
-
-          align: 'left',
-
-          lineBreak: true,
-        })
-
-      doc
-
-        .font('Helvetica')
-
-        .fontSize(10)
-
-        .text(
-          'Ce calcul est fourni à titre indicatif sur la base des données disponibles et des barèmes en vigueur. Les montants présentés peuvent être ajustés ou requalifiés par l’administration douanière, seule habilitée à déterminer la valeur en douane et les droits définitifs.',
-
-          {
-            width: doc.page.width - 80,
-
-            align: 'left',
-
-            lineGap: 2,
-          },
-        )
-
-      // -----------------------------------------------------
-
-      // FOOTER FINAL
-
-      // -----------------------------------------------------
-
-      drawFooter(doc)
-
-      doc.end()
-    } catch (error) {
-      console.log(error)
-
-      reject(error)
-    }
-  })
-}*/
 
 // ---------------------------------------------------------------------
 // GÉNÉRATION
 // ---------------------------------------------------------------------
 
 export const generateVehicleFullPDF = async (
-  vehicles,
-  photos,
-  shipping,
-  avdData,
+  vehicles = [],
+  photos = [],
+  shipping = {},
+  avdData = {},
 ) => {
-  const vehiclesList = vehicles || []
+  const articles = Array.isArray(avdData?.articles) ? avdData.articles : []
+  if (articles.length === 0) {
+    throw new Error(
+      'generateVehicleFullPDF : aucun véhicule enrichi dans avdData',
+    )
+  }
+  console.log('ARTICLES=', articles)
+
+  const vehiclesList = Array.isArray(vehicles) ? vehicles : []
 
   // -------------------------------------------------------------------
   // PRÉ-TRAITEMENT DES PHOTOS (await autorisé ici, hors de la Promise)
   // -------------------------------------------------------------------
 
   const photoBuffers = new Map() // key: index véhicule -> Buffer png
+
   for (let index = 0; index < vehiclesList.length; index++) {
     const file = (photos || []).find((f) => f.fieldname === `photo_${index}`)
     if (!file) continue
@@ -1950,10 +1328,11 @@ export const generateVehicleFullPDF = async (
           `Type : ${vehicle.type ?? 'N/A'}`,
           `Année : ${vehicle.anneeFabrication ?? 'N/A'}`,
           `Motorisation : ${vehicle.motorisation ?? 'N/A'}`,
+          `Famille : ${vehicle.vehicleType ?? 'N/A'}`,
           `Description : ${vehicle.description ?? 'N/A'}`,
           `Puissance fiscale : ${vehicle.puissanceFiscal ?? 'N/A'} cv`,
           `Kilométrage : ${vehicle.kilometrage ?? 'N/A'} km`,
-          `Dimensions : ${vehicle.longueurCm ?? 'N/A'} × ${vehicle.largeurCm ?? 'N/A'} × ${vehicle.hauteurCm ?? 'N/A'} cm`,
+          `Dimensions : ${vehicle.longueurCm ?? 'N/A'} x ${vehicle.largeurCm ?? 'N/A'} x ${vehicle.hauteurCm ?? 'N/A'} cm`,
           `Poids : ${vehicle.poidsKg ?? 'N/A'} kg`,
           `Quantité : ${vehicle.quantity ?? 'N/A'}`,
           `Prix unitaire : ${vehicle.prix ?? 'N/A'} ${vehicle.devise ?? ''}`,
@@ -2064,10 +1443,10 @@ export const generateVehicleFullPDF = async (
       ensureSpace(30 + 30 + 8 * 24 + 20)
       sectionTitle('AVD - Analyse des valeurs en douane')
 
-      const avdList = avdData || []
+      //const avdList = avdData || []
 
-      for (let i = 0; i < avdList.length; i++) {
-        const a = avdList[i]
+      for (let i = 0; i < articles.length; i++) {
+        const article = articles[i]
 
         // Le titre + le tableau de ce véhicule doivent tenir ensemble
         // Titre + en-tête + 7 lignes de données + espace de respiration
@@ -2078,9 +1457,9 @@ export const generateVehicleFullPDF = async (
         doc
           .font('Helvetica-Bold')
           .fontSize(11)
-          .fillColor('#000000')
+          .fillColor('#1A3C8E')
           .text(
-            `Détail des taxes voiture ${i + 1} : ${a.marque || 'Marque non renseignée'}`,
+            `Détail des taxes voiture ${i + 1} : ${article.marque || 'Marque non renseignée'}`,
             MARGIN,
             doc.y,
             { width: usableWidth() },
@@ -2089,12 +1468,28 @@ export const generateVehicleFullPDF = async (
 
         const tableRows = [
           ['Élément', 'Montant / taux'],
-          ['Droit de douane', safe(a.DD)],
-          ['TVA', safe(a.TVA)],
-          ['Taxe statistique', safe(a.TSTAT)],
-          ['Taux DD', a.tauxDD != null ? `${a.tauxDD}%` : 'N/A'],
-          ['Timbre douanier (TD)', safe(a.TD)],
-          ['Total taxes véhicule', safe(a.totalTaxes)],
+          ['Droit de douane', safe(article?.taxes.DD)], // Benin
+          ['TVA', safe(article?.taxes.TVA)], // Pas sur vehicule neuf Benin, mais occasion, CI
+          ['Taxe statistique', safe(article?.taxes.TSTAT)], // Benin
+          ['Taxe additionnelle', safe(article?.taxes.TA)], // CI
+          ['Charge CIF', safe(article?.taxes.CHARGE_CIF)], // CI
+          ['Redevance statistique', safe(article?.taxes.RS)], // CI
+          [
+            'Prélèvement communautaire de solidarité UEMOA',
+            safe(article?.taxes.PCS), // CI
+          ],
+          ['Prélèvement communautaire de la CEDEAO', safe(article?.taxes.PC)], // CI
+          ["Prélèvement de l'Union africaine", safe(article?.taxes.PUA)], // CI
+          [
+            "Droit d'accise(10% si puissance fiscale >= 13 CV)", // CI
+            safe(article?.taxes.ACCISE),
+          ],
+          [
+            'Taux droit de douane(DD)',
+            article?.taxes.tauxDD != null ? `${article?.taxes.tauxDD}%` : 'N/A', // Benin && CI
+          ],
+          ['Timbre douanier (TD)', safe(article?.taxes.TD)], // Benin
+          ['Total taxes véhicule', safe(article?.taxes.totalTaxes)],
         ]
         const avdWidths = [300, usableWidth() - 300]
 
@@ -2109,11 +1504,62 @@ export const generateVehicleFullPDF = async (
       sectionTitle('Total général des taxes')
 
       const totals = {
-        totalDD: avdList.reduce((s, v) => s + Number(v.DD || 0), 0),
-        totalTVA: avdList.reduce((s, v) => s + Number(v.TVA || 0), 0),
-        totalTSTAT: avdList.reduce((s, v) => s + Number(v.TSTAT || 0), 0),
-        totalTD: avdList.reduce((s, v) => s + Number(v.TD || 0), 0),
-        totalTaxes: avdList.reduce((s, v) => s + Number(v.totalTaxes || 0), 0),
+        totalDD: articles.reduce(
+          (acc, article) => acc + Number(article?.taxes.DD || 0),
+          0,
+        ),
+        totalTVA: articles.reduce(
+          (acc, article) => acc + Number(article?.taxes.TVA || 0),
+          0,
+        ),
+        totalTSTAT: articles.reduce(
+          (acc, article) => acc + Number(article?.taxes.TSTAT || 0),
+          0,
+        ),
+        totalTD: articles.reduce(
+          (acc, article) => acc + Number(article?.taxes.TD || 0),
+          0,
+        ),
+
+        totalTA: articles.reduce(
+          (acc, article) => acc + Number(article?.taxes.TA || 0),
+          0,
+        ),
+
+        totalCHARGE_CIF: articles.reduce(
+          (acc, article) => acc + Number(article?.taxes.CHARGE_CIF || 0),
+          0,
+        ),
+
+        totalRS: articles.reduce(
+          (acc, article) => acc + Number(article?.taxes.RS || 0),
+          0,
+        ),
+
+        totalPCS: articles.reduce(
+          (acc, article) => acc + Number(article?.taxes.PCS || 0),
+          0,
+        ),
+
+        totalPC: articles.reduce(
+          (acc, article) => acc + Number(article?.taxes.PC || 0),
+          0,
+        ),
+
+        totalPUA: articles.reduce(
+          (acc, article) => acc + Number(article?.taxes.PUA || 0),
+          0,
+        ),
+
+        totalACCISE: articles.reduce(
+          (acc, article) => acc + Number(article?.taxes.ACCISE || 0),
+          0,
+        ),
+
+        totalTaxes: articles.reduce(
+          (acc, article) => acc + Number(article?.taxes.totalTaxes || 0),
+          0,
+        ),
       }
 
       const totalRows = [
@@ -2121,6 +1567,16 @@ export const generateVehicleFullPDF = async (
         ['Total DD', safe(totals.totalDD)],
         ['Total TVA', safe(totals.totalTVA)],
         ['Total taxe statistique', safe(totals.totalTSTAT)],
+        ['Total Taxe additionnelle', safe(totals.totalTA)],
+        ['Total Charge CIF', safe(totals.totalCHARGE_CIF)],
+        ['Total Redevance statistique', safe(totals.totalRS)],
+        [
+          'Total Prélèvement communautaire de solidarité UEMOA',
+          safe(totals.totalPCS),
+        ],
+        ['Total Prélèvement communautaire de la CEDEAO', safe(totals.totalPC)],
+        ["Total Prélèvement de l'Union africaine", safe(totals.totalPUA)],
+        ["Total droit d'accise", safe(totals.totalACCISE)],
         ['Total timbre douanier (TD)', safe(totals.totalTD)],
         ['Total taxes globales', safe(totals.totalTaxes)],
       ]
@@ -2131,11 +1587,11 @@ export const generateVehicleFullPDF = async (
       // -------------------------------------------------------------------
       // MENTION LÉGALE
       // -------------------------------------------------------------------
-
       const legalText =
         'Ce calcul est fourni à titre indicatif sur la base des données disponibles et des barèmes en vigueur. ' +
         'Les montants présentés peuvent être ajustés ou requalifiés par l’administration douanière, ' +
         'seule habilitée à déterminer la valeur en douane et les droits définitifs.'
+
       const legalHeight = doc
         .font('Helvetica')
         .fontSize(10)
@@ -2147,8 +1603,8 @@ export const generateVehicleFullPDF = async (
       doc.moveDown(1)
       doc
         .font('Helvetica-Bold')
-        .fontSize(12)
-        .fillColor('#000000')
+        .fontSize(11)
+        .fillColor('#1A3C8E')
         .text('Mention légale :', MARGIN, doc.y, {
           width: usableWidth(),
           align: 'left',
@@ -2157,6 +1613,7 @@ export const generateVehicleFullPDF = async (
       doc
         .font('Helvetica')
         .fontSize(10)
+        .fillColor('#454D5A')
         .text(legalText, { width: usableWidth(), align: 'left', lineGap: 2 })
 
       // -------------------------------------------------------------------

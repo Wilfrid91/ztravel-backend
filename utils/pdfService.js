@@ -7,6 +7,7 @@ const { PDFDocumentWithTables } = require('pdfkit-table') // Classe étendue de 
 import sharp from 'sharp'
 import removeAccents from 'remove-accents'
 import { loadCodeSHCache, getIdfIndex } from './loadCodeSHCache.js'
+import { env } from 'node:process'
 
 // Elle supprime les mots grammaticaux inutiles
 export const STOPWORDS = [
@@ -501,7 +502,7 @@ export const findBestCodeSH = async (productDescription) => {
   }
 }
 
-function computeArticleTaxes(productValueCFA, codeSH) {
+function computeArticleTaxes(productValueCFA, codeSH, shipping) {
   const {
     tauxPCS,
     tauxPC,
@@ -513,33 +514,59 @@ function computeArticleTaxes(productValueCFA, codeSH) {
     tauxRS,
     //tauxDA,
   } = codeSH
-  // toFixed(3) => 3  chiffres rrondi après la virgule
-  // +(...) => Puis converti en nombre
-  const PCS = productValueCFA * (tauxPCS / 100)
-  const PC = productValueCFA * (tauxPC / 100)
-  const PS = productValueCFA * (tauxPS / 100)
-  const DD = productValueCFA * (tauxDD / 100)
-  const RAU = productValueCFA * (tauxRAU / 100)
-  const AIB = productValueCFA * (tauxAIB / 100)
-  const RS = productValueCFA * (tauxRS / 100)
-  //const DA = productValueCFA * (tauxDA / 100)
 
-  // TVA = (Valeur + DD + RAU) * TVA%
-  const TVA = (productValueCFA + DD + RAU) * (tauxTVA / 100)
+  if (process.env.NODE_ENV !== 'production') {
+    console.log('PAYS : ', shipping.pays)
+  }
+  const tx = (taux) => productValueCFA * (taux / 100)
 
-  const total = PCS + PC + PS + DD + RAU + TVA + AIB + RS //+ DA
+  switch (shipping.pays) {
+    case 'BJ': {
+      const PCS = tx(tauxPCS)
+      const PC = tx(tauxPC)
+      const PS = tx(tauxPS)
+      const DD = tx(tauxDD)
+      const RS = tx(tauxRS)
+      const RAU = tx(tauxRAU)
+      const AIB = tx(tauxAIB)
 
-  return {
-    PCS,
-    PC,
-    PS,
-    DD,
-    RAU,
-    TVA,
-    AIB,
-    RS,
-    //DA,
-    total,
+      // TVA => Valeur du produit + toutes les taxes :
+      const TVA =
+        (productValueCFA + PCS + PC + PS + DD + RAU + AIB + RS) *
+        (tauxTVA / 100)
+
+      const total = PCS + PC + PS + DD + RAU + TVA + AIB + RS
+      return {
+        PCS,
+        PC,
+        PS,
+        DD,
+        RAU,
+        TVA,
+        AIB,
+        RS,
+        //DA,
+        total,
+      }
+    }
+    case 'CI': {
+      const PCS = tx(tauxPCS)
+      const PC = tx(tauxPC)
+      const PS = tx(tauxPS)
+      const DD = tx(tauxDD)
+      const RS = tx(tauxRS)
+
+      const TVA = (productValueCFA + DD + PCS + PC + PS + RS) * (tauxTVA / 100)
+      const total = DD + PCS + PC + PS + RS + TVA
+
+      return { DD, PCS, PC, PS, RS, RAU: 0, AIB: 0, TVA, total }
+    }
+    case 'TG': // TOGO
+    case 'GH': // GHANA
+    case 'SN': // SENEGAL
+      throw new Error(`Barème non disponible pour ${shipping.pays}`)
+    default:
+      throw new Error('Pays non supportée')
   }
 }
 
@@ -548,8 +575,9 @@ function computeArticleTaxes(productValueCFA, codeSH) {
  * Elle ne génère pas de PDF.
  * Elle retourne les données enrichies.
  */
-export const computeAVD = async (products, shipping) => {
+export const computeAvdProduct = async (products, shipping) => {
   // Total en devise d'origine
+  // Valeur initiale accumulater s = 0
   const totalDevise = products.reduce((s, p) => s + Number(p.prixTotal), 0)
 
   // CIF en devise
@@ -569,9 +597,13 @@ export const computeAVD = async (products, shipping) => {
     const valeurDevise = Number(product.prixTotal)
 
     // Part du produit dans le conteneur
+    // (15000/25000)*656*(fob + insurance + freight)
     const partCFA = (valeurDevise / totalDevise) * cifCFA
     const bestCode = await findBestCodeSH(product.description)
-    console.log(bestCode)
+
+    if (process.env.NODE_ENV !== 'production') {
+      console.log(bestCode)
+    }
 
     if (!bestCode) {
       enrichedArticles.push({
@@ -584,7 +616,7 @@ export const computeAVD = async (products, shipping) => {
       continue
     }
 
-    const taxes = computeArticleTaxes(partCFA, bestCode)
+    const taxes = computeArticleTaxes(partCFA, bestCode, shipping)
 
     enrichedArticles.push({
       ...product,
@@ -619,6 +651,7 @@ function computeCIFVehicle(shipping) {
 }
 
 /**
+ * Un véhicule est considéré comme neuf s'il a moins de 12 mois et moins de 6 000 km
  * Boolen return true or false
  * @param {*} vehicle
  * @returns
@@ -631,40 +664,191 @@ function isVehicleNew(vehicle) {
   return age <= 1 && km <= 6000
 }
 
+/**
+ * Taux droit de douane Benin
+ * @param {} vehicle
+ * @returns
+ */
 function getTauxDD(vehicle) {
   return isVehicleNew(vehicle) ? 5 : 20
 }
 
-export const computeAvdVehicle = async (vehicles, shipping) => {
-  // Total en devise d'origine
-  //const totalDevise = vehicles.reduce((s, v) => s + Number(v.prixTotal), 0)
+/**
+ * Taux droit de douane Cote d'Ivoire
+ * @param {*} vehicle
+ * @returns
+ */
 
+function getTauxDDCI(vehicle) {
+  if (
+    vehicle.vehicleType === 'Utilitaire' ||
+    vehicle.vehicleType === 'Poids lourd'
+  )
+    return 15
+  return 20 // tourisme
+}
+
+function computeVehicleTaxes(vehicle, partCFA, shipping) {
+  if (process.env.NODE_ENV !== 'production') {
+    console.log('PAYS : ', shipping.pays)
+  }
+  switch (shipping.pays) {
+    case 'BJ': {
+      // CIF individuel (répartition simple)
+      // Prix d'un vehicule prix individuellement
+      const CIF = partCFA
+
+      // Droit de douane (sur CIF)
+      // 5% neuf - 20% occasion
+      const tauxDD = getTauxDD(vehicle)
+      const DD = CIF * (tauxDD / 100)
+
+      // TSTAT = 1%
+      const TSTAT = CIF * 0.01
+
+      // TD = 0.5%
+      const TD = CIF * 0.005
+
+      // TVA (uniquement occasion) — base complète : CIF + DD + TSTAT + TD
+      // Au Benin, pas de TVA sur véhicule neuf
+      const TVA = isVehicleNew(vehicle) ? 0 : (CIF + DD + TSTAT + TD) * 0.18
+
+      // Total taxes
+      const totalTaxes = isVehicleNew(vehicle)
+        ? DD + TSTAT + TD
+        : DD + TVA + TSTAT + TD
+
+      return { DD, TSTAT, TD, TVA, tauxDD, totalTaxes }
+    }
+
+    case 'CI': {
+      // Éligibilité : 5 ans max pour un VP (décret 2017-792)
+      const currentYear = new Date().getFullYear()
+      const age = currentYear - Number(vehicle.anneeFabrication)
+      const vehicleType = String(vehicle.vehicleType)
+
+      if (vehicleType === 'Tourisme' && age > 5) {
+        const error = new Error(
+          `Ce véhicule de tourisme est âgé de ${age} ans. La limite autorisée à l'importation en Côte d'Ivoire est de 5 ans (décret n° 2017-792).`,
+        )
+        error.statusCode = 422 // Les données sont reçues, mais elles ne respectent pas la règle métier.
+        error.code = 'VEHICLE_AGE_EXCEEDED' // Identifiant permettant de reconnaître précisément l'erreur.
+        throw error // message lisible destiné au client.
+      }
+
+      // Taux DD véhicules CI : Tourissme 20%, Utilitaire 15%, Poids lourd 10% (à affiner par code SH)
+      const tauxDD = getTauxDDCI(vehicle)
+
+      // Prix d'un vehicule prix individuellement
+      const CIF = partCFA
+      const DD = CIF * (tauxDD / 100)
+      // Taxes spécifiques CI (sur CIF)
+      const TA = CIF * 0.026 // taxe additionnelle
+      const CHARGE_CIF = CIF * 0.01 // charge CIF
+      const RS = CIF * 0.01 // Redevance statistique
+      const PCS = CIF * 0.008 // Prélèvement communautaire de solidarité UEMOA
+      const PC = CIF * 0.005 // Prélèvement communautaire de la CEDEAO
+      const PUA = CIF * 0.002 // Prélèvement de l'Union africaine
+
+      // Droit d'accise : 10% si puissance fiscale >= 13 CV
+      const ACCISE = Number(vehicle.puissanceFiscal) >= 13 ? CIF * 0.1 : 0
+
+      // TVA 18% — NEUF ET OCCASION — sur base majorée complète
+      const TVA =
+        (CIF + DD + TA + CHARGE_CIF + RS + PCS + PC + PUA + ACCISE) * 0.18
+
+      const totalTaxes =
+        DD + TVA + TA + CHARGE_CIF + RS + PCS + PC + PUA + ACCISE
+
+      return {
+        DD,
+        TVA,
+        TA,
+        CHARGE_CIF,
+        RS,
+        PCS,
+        PC,
+        PUA,
+        ACCISE,
+        tauxDD,
+        totalTaxes,
+      }
+    }
+
+    case 'TG':
+    case 'GH':
+    case 'SN':
+      throw new Error(`Barème non disponible pour ${shipping.pays}`)
+    default:
+      throw new Error('Pays non supportée')
+  }
+}
+
+export const computeAvdVehicle = async (vehicles, shipping) => {
+  const totalDevise = vehicles.reduce(
+    (acc, vehicle) => acc + Number(vehicle.prixTotal),
+    0,
+  )
+
+  if (process.env.NODE_ENV !== 'production') {
+    console.log('TOTAL DEVISES', totalDevise)
+  }
+
+  let totalContainer = 0
+  const enrichedArticles = []
   // CIF en devise
   // Étape 1 — Calcul du CIF => CIF= Valeur FOB + Fret + Assurance
   const cifDevise = computeCIFVehicle(shipping)
-  console.log('computeCIFVehicle(shipping) =', cifDevise)
+
+  // console.log('computeCIFVehicle(shipping) =', cifDevise)
 
   // Taux de change
   const exchangeRate = computeCurrency(shipping)
+
   // CIF en CFA
   const cifCFA = cifDevise * exchangeRate
 
-  return vehicles.map((v) => {
+  // FOR LOOP
+  for (const vehicle of vehicles) {
+    // valeur de chaque véhicule
+    const valeurDevise = Number(vehicle.prixTotal)
+
+    // Part du produit dans le conteneur
+    const partCFA = (valeurDevise / totalDevise) * cifCFA
+
+    const taxes = computeVehicleTaxes(vehicle, partCFA, shipping)
+
+    if (process.env.NODE_ENV !== 'production') {
+      console.log(taxes)
+    }
+    enrichedArticles.push({
+      ...vehicle,
+      valeurCFA: partCFA,
+      taxes, // { DD, TSTAT, TD, TVA, tauxDD, totalTaxes }
+    })
+
+    totalContainer += taxes.totalTaxes
+  }
+
+  return { cifCFA, articles: enrichedArticles, totalContainer }
+
+  /*return vehicles.map((v) => {
     // CIF individuel (répartition simple)
     const CIF = Number(v.prixTotal) + cifCFA / vehicles.length
 
-    // DD
+    // Droit de douane (sur CIF)
     const tauxDD = getTauxDD(v)
     const DD = CIF * (tauxDD / 100)
-
-    // TVA (uniquement occasion)
-    const TVA = isVehicleNew(v) ? 0 : (CIF + DD) * 0.18
 
     // TSTAT = 1%
     const TSTAT = CIF * 0.01
 
-    // TD = 0.5%  (ATTENTION : tu avais mis 0.05 = 5%)
+    // TD = 0.5%
     const TD = CIF * 0.005
+
+    // TVA (uniquement occasion) — base complète : CIF + DD + TSTAT + TD
+    // Au Benin, pas de TVA sur véhicule neuf
+    const TVA = isVehicleNew(v) ? 0 : (CIF + DD + TSTAT + TD) * 0.18
 
     // Total taxes
     const totalTaxes = isVehicleNew(v) ? DD + TSTAT + TD : DD + TVA + TSTAT + TD
@@ -681,5 +865,5 @@ export const computeAvdVehicle = async (vehicles, shipping) => {
       totalTaxes,
       isNew: isVehicleNew(v),
     }
-  })
+  })*/
 }

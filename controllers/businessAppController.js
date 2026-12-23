@@ -17,7 +17,7 @@ import dotenv from 'dotenv'
 dotenv.config()
 
 import User from '../models/User.js'
-import { computeAVD, computeAvdVehicle } from '../utils/pdfService.js'
+import { computeAvdProduct, computeAvdVehicle } from '../utils/pdfService.js'
 
 import {
   generateProductFullPDF,
@@ -515,9 +515,11 @@ const generatePDF = async ({
   photos = [],
 }) => {
   try {
-    console.log('VEHICULES', vehicles)
-    //log('SHIPPING', shipping)
-    //console.log('PRODUCTS', products)
+    if (process.env.NODE_ENV !== 'production') {
+      //console.log('VEHICULES', vehicles)
+      console.log('SHIPPING', shipping)
+      //console.log('PRODUCTS dans generatePDF()', products)
+    }
 
     if (products.length > 0) {
       // Verifier si les devises  des autres produits sont identiques à la premiere devise séléctionnée
@@ -530,10 +532,16 @@ const generatePDF = async ({
         throw new Error('Tous les produits doivent avoir la même devise')
       }
 
-      console.log('PDF pour produits')
+      if (process.env.NODE_ENV !== 'production') {
+        console.log('PDF pour produits')
+      }
+
       // 2) Calcul métier AVD
-      const avdData = await computeAVD(products, shipping) // avdData est une Promise
-      console.log('AVD PRODUCT =', avdData)
+      const avdData = await computeAvdProduct(products, shipping) // avdData est une Promise
+
+      if (process.env.NODE_ENV !== 'production') {
+        console.log('AVD PRODUCT =', avdData)
+      }
 
       const fullProductPDF = await generateProductFullPDF(
         products,
@@ -561,9 +569,10 @@ const generatePDF = async ({
       }
 
       const avdData = await computeAvdVehicle(vehicles, shipping) // avdData est une Promise
-
-      console.log('AVD VEHICLE =', avdData)
-      console.log('📄 Appel de generateVehicleFullPDF')
+      if (process.env.NODE_ENV !== 'production') {
+        console.log('AVD VEHICLE =', avdData)
+        console.log('📄 Appel de generateVehicleFullPDF')
+      }
 
       const fullVehiclePDF = await generateVehicleFullPDF(
         vehicles,
@@ -580,7 +589,7 @@ const generatePDF = async ({
     }
   } catch (error) {
     console.error('❌ Erreur génération PDF:', error)
-    throw error
+    throw error //Transmet l'erreur à createVehicleListAndAVD() puisque cette dernière utilise :
   }
 }
 
@@ -592,7 +601,7 @@ const generatePDF = async ({
 export const createVehicleListAndAVD = async (req, res) => {
   let userId = null
   let user = 'Invité'
-  let username = 'guest'
+  let username = 'Guest'
   try {
     // vehicles sont optionnels
     const vehicles = Array.isArray(req.body.vehicles) ? req.body.vehicles : []
@@ -711,6 +720,17 @@ export const createVehicleListAndAVD = async (req, res) => {
       { userId },
       { $inc: { jetons_restants: +1 } },
     )
+
+    // Véhicule dépassant la limite d'âge autorisée
+    if (err.statusCode === 422 && err.code === 'VEHICLE_AGE_EXCEEDED') {
+      return res.status(422).json({
+        success: false,
+        code: err.code,
+        msg: err.message,
+      })
+    }
+
+    // Autres erreurs
     return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
       message:
         "Erreur lors de la génération du PDF. Aucun jeton n'a été consommé.",
