@@ -197,7 +197,7 @@ export const generateMchtAndCustCopy = (transaction, type, qrcode) => {
 
       // --- DESCRIPTION ---
       doc.text(
-        'Achat d’un pack de 3 jetons destinés à la génération d’attestations de vérification documentaire (AVD) sur zTravel Consulting ©. Scannez ce reçu pour en vérifier l’authenticité.',
+        'Achat d’un pack de 3 jetons destinés à la génération d’attestations de vérification documentaire (AVD) sur Travel Consulting ©. Scannez ce reçu pour en vérifier l’authenticité.',
         { align: 'center' },
       )
       doc.moveDown(1)
@@ -248,7 +248,7 @@ export const generateMchtAndCustCopy = (transaction, type, qrcode) => {
         doc
           .fontSize(10)
           .text(
-            "Achat d'un forfait de 6 mois pour la génération d'attestation de vérification documentaire (AVD) sur zTravel Consulting ©. Scannez ce reçu pour en vérifier l’authenticité.",
+            "Achat d'un forfait de 6 mois pour la génération d'attestation de vérification documentaire (AVD) sur Travel Consulting ©. Scannez ce reçu pour en vérifier l’authenticité.",
             { align: 'center' },
           )
       }

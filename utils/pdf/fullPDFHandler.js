@@ -223,7 +223,7 @@ export const generateProductFullPDF = async (
           .fillColor('#1A3C8E')
           .font('Helvetica-Bold')
           .fontSize(15)
-          .text('Ztravel Consulting', 130, 27, {
+          .text('Travel Consulting', 130, 27, {
             width: Math.max(200, pageWidth() - 170),
             lineBreak: false,
           })
@@ -1099,7 +1099,7 @@ export const generateVehicleFullPDF = async (
           .fillColor(COLORS.primary)
           .font('Helvetica-Bold')
           .fontSize(14)
-          .text('Ztravel Consulting', 130, y, { width: 400, align: 'left' })
+          .text('Travel Consulting', 130, y, { width: 400, align: 'left' })
 
         y += 18
         doc
