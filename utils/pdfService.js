@@ -778,7 +778,9 @@ function computeVehicleTaxes(vehicle, partCFA, shipping) {
     case 'TG':
     case 'GH':
     case 'SN':
-      throw new Error(`Barème non disponible pour ${shipping.pays}`)
+      throw new Error(
+        `Barème non disponible pour ${shipping.pays} pour le moment`,
+      )
     default:
       throw new Error('Pays non supportée')
   }
