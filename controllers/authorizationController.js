@@ -1345,7 +1345,7 @@ const generateFedaPayTicket = async (referenceId) => {
       doc.text(
         'Achat d’un pack de 3 jetons destinés à la génération ' +
           'd’attestations de vérification documentaire (AVD) ' +
-          'sur zTravel Consulting ©. Scannez ce reçu pour en ' +
+          'sur Travel Consulting ©. Scannez ce reçu pour en ' +
           'vérifier l’authenticité.',
         {
           align: 'left',
